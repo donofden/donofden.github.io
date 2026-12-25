@@ -41,6 +41,8 @@ const server = http.createServer((req, res) => {
     assert.equal(await page.locator('.position').innerText(), 'Technical Engineer Manager');
     assert.equal(await page.locator('#navbar a[href="/travels"], #navbar a[href="/gallery"]').count(), 0);
     assert.equal(await page.locator('#about .dd-profile-card').count(), 4);
+    assert.equal(await page.locator('#about .dd-capability-grid').evaluate(el => getComputedStyle(el).display), 'grid');
+    assert.equal(await page.locator('#experience .dd-career-list').first().evaluate(el => getComputedStyle(el).listStyleType), 'none');
     assert.equal(await page.locator('#experience .dd-career-item').count(), 11);
     assert.equal(await page.locator('#experience .dd-current-role').count(), 1);
     assert.match(await page.locator('#recognition').textContent(), /Delivering Exceptional Customer Experience/);
