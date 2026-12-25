@@ -1,0 +1,8 @@
+<li class="dd-career-item{% if include.role.current %} dd-current-role{% endif %}">
+  <article class="dd-career-card">
+    <div class="dd-career-meta"><span>{{ include.role.period | escape }}</span>{% if include.role.current %}<span class="dd-status">Current role</span>{% endif %}</div>
+    <h4>{{ include.role.role | escape }}</h4><p class="dd-company">{{ include.role.company | escape }}</p>
+    <p>{{ include.role.description | escape }}</p>
+    {% if include.role.focus %}<ul class="dd-focus-list" aria-label="Areas of focus">{% for focus in include.role.focus %}<li>{{ focus | escape }}</li>{% endfor %}</ul>{% endif %}
+  </article>
+</li>

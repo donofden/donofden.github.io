@@ -22,3 +22,5 @@ Update this file when architecture, tooling, decisions or verified outstanding w
 - CI includes pinned browser smoke tooling and real Chromium checks for homepage, sidebar, education, blog search and gallery. External services are intentionally blocked during smoke testing.
 
 - 2026-12-25: DonOfDen 2.0 initial refresh uses a static hero, updated navigation and public-only projects; uncompleted education removed at owner direction. Legacy routes and FlightDeck remain unchanged. Shared styling is in css/donofden-v2.css; keep private projects and records out of the public site. Continue performance and security work separately.
+
+- 2026-12-25: Professional profile refresh uses a data-driven career timeline, native details disclosures, capability cards and education status. All existing roles retained; public award highlighted. Keep private projects and learning records out of this repository. Regression tests cover the new disclosures and unchanged navigation.
