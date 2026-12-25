@@ -12,6 +12,7 @@ const server = http.createServer((req, res) => {
     let file = path.resolve(root, '.' + decodeURIComponent(url.pathname));
     if (file !== root && !file.startsWith(root + path.sep)) { res.writeHead(403).end(); return; }
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+    if (!fs.existsSync(file) && fs.existsSync(file + '.html')) file += '.html';
     if (!fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404).end(); return; }
     res.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream' });
     fs.createReadStream(file).pipe(res);
@@ -44,6 +45,12 @@ const server = http.createServer((req, res) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(base + '/blog/', { waitUntil: 'load' });
     await page.waitForFunction(() => jQuery.fn.dataTable.isDataTable('#blogtable'));
+    const blogLinks = await page.locator('.blog-list h1 a').evaluateAll(anchors => anchors.map(anchor => anchor.href));
+    assert.ok(blogLinks.length > 0);
+    for (const link of blogLinks) {
+      assert.ok(link.startsWith(base + '/'), 'Unexpected external blog route');
+      assert.ok((await page.request.get(link)).ok(), 'Broken rendered blog route: ' + link);
+    }
     assert.equal(await page.evaluate(() => jQuery.fn.dataTable.version), '1.13.11');
     await page.locator('#show-hidden-search button').evaluate(el => el.click());
     const first = await page.locator('#blogtable tbody tr td').first().innerText();
@@ -55,6 +62,12 @@ const server = http.createServer((req, res) => {
     assert.equal(await page.locator('a[href="/aviation/"]').count(), 1);
     await page.goto(base + '/aviation/', { waitUntil: 'load' });
     assert.equal(await page.locator('.topic-card').count(), 6);
+    const assets = await page.locator('figure img, .animation-view').evaluateAll(elements => elements.map(el => el.getAttribute('src') || el.dataset.animation));
+    assert.equal(new Set(assets).size, 30);
+    for (const asset of assets) {
+      assert.match(asset, /^assets\/[a-z-]+\.(png|gif)$/);
+      assert.ok((await page.request.get(new URL(asset, base + '/aviation/').href)).ok(), 'Missing aviation asset: ' + asset);
+    }
     await page.locator('.primary').click();
     await page.locator('#aerofoil').waitFor({ state: 'visible' });
     assert.equal(await page.locator('#home').isVisible(), false);

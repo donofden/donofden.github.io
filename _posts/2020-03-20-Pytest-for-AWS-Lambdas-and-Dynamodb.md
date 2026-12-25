@@ -493,7 +493,7 @@ def test_handler_for_different_status(dynamo_db_fixture):
 
 Here with `@pytest.yield_fixture` we are creating a dynamodb resource and client which will yield for all test using `fixture`. Which again used `mock_dynamodb2()` with `start()` and `stop()` to define the resource usage.
 
-Ref: [Issue with Moto and creating pytest fixture](https://github.com/spulec/moto/issues/620) for more details.
+Ref: Moto issue #620 (historical discussion; no longer available). For current fixture setup, see [Moto's getting started documentation](https://docs.getmoto.org/en/latest/docs/getting_started.html).
 
 ----------------------
 Please refer the full code in [Pytest for AWS Lambdas and Dynamodb](https://github.com/donofden/pytest-aws-lambda-dynamodb){:target="_blank"} one of my project where I learnt how to implement the above.
