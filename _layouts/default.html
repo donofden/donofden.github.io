@@ -1,32 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">{% include header.html %}
-<body>
+<body{% if page.home_page %} class="dd-home"{% endif %}>
+	<a class="dd-skip" href="#colorlib-main">Skip to content</a>
 	<div id="colorlib-page">
-		<div class="container-wrap">	<button type="button" class="js-colorlib-nav-toggle colorlib-nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navbar"><i aria-hidden="true"></i></button>
-			<aside id="colorlib-aside" role="complementary" class="border js-fullheight">
+		<div class="container-wrap">	<button type="button" class="js-colorlib-nav-toggle colorlib-nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="colorlib-aside"><i aria-hidden="true"></i></button>
+			<aside id="colorlib-aside" role="complementary" class="border">
 				<div class="text-center">
 					<div class="author-img" style="background-image: url(/images/donofden.jpg);"></div>
-					<h1 id="colorlib-logo"><a href="/">Aravind Kumar G</a></h1>
+					<div id="colorlib-logo"><a href="/">Aravind Kumar G</a></div>
 					<span class="">a.k.a. <strong>DonOfDen</strong></span>
-					<span class="position"><a href="/#experience">Technical Engineering Manager</a><br>Enlivio Health (formerly Optum UK / EMIS)<br>Belfast, UK.</span>
+					<span class="position"><a href="/#experience">Technical Engineer Manager</a></span>
 				</div>{% include leftmenu.html %}
 				<div class="colorlib-footer">
 					<p id="letterpress">"Arrive as a <b>KING</b>. Leave as a <b>LEGEND</b>. Be remembered as a <b>GENTLEMAN</b>"</p>
 					<ul>
-						<li><a href="https://github.com/donofden" target="_blank" rel="noopener noreferrer"><i class="fa fa-github" aria-hidden="true"></i></a>
+						<li><a href="https://github.com/donofden" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa fa-github" aria-hidden="true"></i></a>
 						</li>
-						<li><a href="https://twitter.com/aravind_kumar_g" target="_blank" rel="noopener noreferrer"><i class="icon-twitter2"></i></a>
+						<li><a href="https://twitter.com/aravind_kumar_g" aria-label="Twitter" target="_blank" rel="noopener noreferrer"><i class="icon-twitter2" aria-hidden="true"></i></a>
 						</li>
-						<li><a href="https://www.linkedin.com/in/aravind-kumar-g/" target="_blank" rel="noopener noreferrer"><i class="icon-linkedin2"></i></a>
+						<li><a href="https://www.linkedin.com/in/aravind-kumar-g/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="icon-linkedin2" aria-hidden="true"></i></a>
 						</li>
-						<li><a href="https://www.facebook.com/aravindkumarit" target="_blank" rel="noopener noreferrer"><i class="icon-facebook2"></i></a>
+						<li><a href="https://www.facebook.com/aravindkumarit" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="icon-facebook2" aria-hidden="true"></i></a>
 						</li>
-						<li><a href="https://stackoverflow.com/users/2090453/donofden?tab=profile" target="_blank" rel="noopener noreferrer"><i class="fa fa-stack-overflow" aria-hidden="true"></i></a>
+						<li><a href="https://www.instagram.com/aravindkumarganesan/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fa fa-instagram" aria-hidden="true"></i></a>
+						</li>
+						<li><a href="https://stackoverflow.com/users/2090453/donofden?tab=profile" aria-label="Stack Overflow" target="_blank" rel="noopener noreferrer"><i class="fa fa-stack-overflow" aria-hidden="true"></i></a>
 						</li>
 					</ul>
 				</div>
 			</aside>
-			<div id="colorlib-main">{{ content }} {% include footer.html %}</div>
+			<main id="colorlib-main" tabindex="-1">{{ content }} {% include footer.html %}</main>
 			<!-- end:colorlib-main -->
 		</div>
 		<!-- end:container-wrap -->

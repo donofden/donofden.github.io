@@ -33,7 +33,7 @@ Before dive in to GitHub Action let see whats poetry and how useful it can be.
 
 Poetry brings to Python the kind of all-in-one project management tool that Go and Rust have long enjoyed. Poetry allows projects to have deterministic dependencies with specific package versions, so they build consistently in different places. Poetry also makes it easier to build, package, and publish projects and libraries to PyPI, so others can share the fruits of your Python labors.
 
-[Check out this article Pipenv and Poetry: Benchmarks & Ergonomics](https://johnfraney.ca/posts/2019/03/06/pipenv-poetry-benchmarks-ergonomics/) for more detailed reason why we moved over to petry from traditional pip.
+[Check out this article Pipenv and Poetry: Benchmarks & Ergonomics](https://johnfraney.ca/blog/pipenv-poetry-benchmarks-ergonomics/) for more detailed reason why we moved over to petry from traditional pip.
 
 **What’s different about Poetry**: Unlike other Python package management tools, Poetry mimics the simplicity and robustness of packaging tools in other programming languages, like Composer for PHP and Cargo for Rust.
 

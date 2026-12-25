@@ -89,7 +89,7 @@
         });
     };
 
-    var sectionNames = ['home', 'about', 'projects', 'experience', 'education', 'quotes'];
+    var sectionNames = ['home', 'about', 'projects', 'experience', 'education', 'quotes', 'connect'];
     function setMenu(open) {
         $('body').toggleClass('offcanvas', open);
         $('.js-colorlib-nav-toggle').toggleClass('active', open).attr('aria-expanded', String(open));
@@ -112,8 +112,9 @@
         $(document).click(function(e) {
             if (!$(e.target).closest('#colorlib-aside, .js-colorlib-nav-toggle').length) setMenu(false);
         });
-        $(window).scroll(function() {
-            if ($('body').hasClass('offcanvas')) setMenu(false);
+        // The drawer scrolls independently; do not close it when mobile browser chrome changes.
+        window.matchMedia('(max-width: 768px)').addEventListener('change', event => {
+            if (!event.matches) setMenu(false);
         });
     };
 
@@ -125,14 +126,15 @@
             if (!target) return; // normal link navigates to the homepage section
             event.preventDefault();
             setMenu(false);
-            $('html, body').animate({scrollTop: $(target).offset().top - 55}, 500);
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) window.scrollTo(0, Math.max(0, $(target).offset().top - 55));
+            else $('html, body').animate({scrollTop: $(target).offset().top - 55}, 500);
             history.replaceState(null, '', '/#' + section);
         });
     };
 
     var educationAccordion = function() {
         var buttons = document.querySelectorAll('#accordion [data-education-toggle]');
-        var validIds = ['collapseOne', 'collapseTwo', 'collapseThree', 'collapseFour'];
+        var validIds = ['collapseAviation', 'collapseTwo', 'collapseThree', 'collapseFour'];
         buttons.forEach(function(button) {
             button.addEventListener('click', function(event) {
                 event.preventDefault();
@@ -155,8 +157,9 @@
     var navActive = function(section) {
         var $el = $('#navbar > ul');
         $el.find('li').removeClass('active');
+        $el.find('a').removeAttr('aria-current');
         $el.each(function() {
-            $(this).find('a[data-nav-section="' + section + '"]').closest('li').addClass('active');
+            $(this).find('a[data-nav-section="' + section + '"]').attr('aria-current', 'location').closest('li').addClass('active');
         });
 
     };
@@ -180,26 +183,6 @@
         }, {
             offset: function() {
                 return -$(this.element).height() + 155;
-            }
-        });
-    };
-
-    var sliderMain = function() {
-        $('#colorlib-hero .flexslider').flexslider({
-            animation: "fade",
-            slideshowSpeed: 5000,
-            directionNav: true,
-            start: function() {
-                setTimeout(function() {
-                    $('.slider-text').removeClass('animated fadeInUp');
-                    $('.flex-active-slide').find('.slider-text').addClass('animated fadeInUp');
-                }, 500);
-            },
-            before: function() {
-                setTimeout(function() {
-                    $('.slider-text').removeClass('animated fadeInUp');
-                    $('.flex-active-slide').find('.slider-text').addClass('animated fadeInUp');
-                }, 500);
             }
         });
     };
@@ -255,7 +238,7 @@
         fullHeight();
         counter();
         counterWayPoint();
-        contentWayPoint();
+        if (!$('body').hasClass('dd-home') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) contentWayPoint();
         burgerMenu();
 
         clickMenu();
@@ -266,7 +249,6 @@
 
 
         mobileMenuOutsideClick();
-        sliderMain();
         stickyFunction();
         owlCrouselFeatureSlide();
     });
@@ -276,15 +258,19 @@
 $(document).ready(function() {
     var path = window.location.pathname.split('/')[1];
     var pages = ['blog', 'travels', 'gallery'];
-    var sections = ['home', 'about', 'projects', 'experience', 'education', 'quotes'];
+    var sections = ['home', 'about', 'projects', 'experience', 'education', 'quotes', 'connect'];
     if (pages.includes(path)) {
         $('#navbar ul li').removeClass('active');
-        $('#navbar a[data-nav-section="' + path + '"]').parent().addClass('active');
+        $('#navbar a[data-nav-section="' + path + '"]').attr('aria-current', 'page').parent().addClass('active');
     } else {
         var section = window.location.hash.slice(1);
         if (!sections.includes(section)) return;
-        var target = document.querySelector('[data-section="' + section + '"]');
-        if (target) $('html, body').animate({scrollTop: $(target).offset().top - 55}, 500);
+        var target = document.getElementById(section);
+        if (section === 'quotes' && target) target.querySelector('details').open = true;
+        if (target) {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) window.scrollTo(0, Math.max(0, $(target).offset().top - 55));
+            else $('html, body').animate({scrollTop: $(target).offset().top - 55}, 500);
+        }
     }
 });
 
