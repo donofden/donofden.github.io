@@ -1,6 +1,9 @@
 name: Aravind Kumar, DonOfDen
 title: Aravind Kumar G | DonOfDen
 repository: donofden/donofden.github.io
+url: https://donofden.com
+baseurl: ""
+description: Engineering leadership, healthcare technology, AI-assisted engineering and aviation learning by Aravind Kumar G.
 markdown: kramdown
 permalink: /blog/:year/:month/:day/:title
 style: light
@@ -18,25 +21,8 @@ defaults:
   values:
     layout: null
 
-projects:
-  sort_by: pushed
-  # sort_by options:
-  #   - pushed
-  #   - stars
-  exclude:
-    archived: false
-    forks: true
-    projects:
-    # - repo-name
-  # Allowlist: only repos listed here will be shown in the Projects section.
-  # Leave empty (comment out all entries) to show all non-excluded repos.
-  show:
-    - donofden.github.io
-    - python-boto3-examples
-    - go-lang-cheat-sheet
-    - cachetools-python
-    - scrum-master-automation
-    - github-automation-bot
+# Public projects are explicitly curated in _includes/projects.html.
+
 plugins:
   - jekyll-github-metadata
   - jemoji

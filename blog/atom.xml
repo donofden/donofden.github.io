@@ -5,8 +5,8 @@ layout: feed
 <feed xmlns="http://www.w3.org/2005/Atom">
 
 	<title>DonOfDen's Blog</title>
-	<link href="http://donofden.github.io/blog/atom.xml" rel="self"/>
-	<link href="http://donofden.github.io/blog"/>
+	<link href="https://donofden.com/blog/atom.xml" rel="self"/>
+	<link href="https://donofden.com/blog/"/>
 	<updated>{{ site.time | date_to_xmlschema }}</updated>
 	<id>http://donofden.github.io/blog</id>
 	<author>
@@ -16,8 +16,8 @@ layout: feed
 
 	{% for post in site.posts %}
 		<entry>
-			<title>{{ post.title }}</title>
-			<link href="http://donofden.github.io{{ post.url }}"/>
+			<title>{{ post.title | xml_escape }}</title>
+			<link href="{{ site.url | append: post.url | xml_escape }}"/>
 			<updated>{{ post.date | date_to_xmlschema }}</updated>
 			<id>http://donofden.github.io{{ post.id }}</id>
 			<content type="html">{{ post.content | xml_escape }}</content>

@@ -33,6 +33,7 @@
     };
 
     var counter = function() {
+        if (!$.fn.countTo) return;
         $('.js-counter').countTo({
             formatter: function(value, options) {
                 return value.toFixed(options.decimals);
@@ -196,6 +197,7 @@
     };
 
     var owlCrouselFeatureSlide = function() {
+        if (!$.fn.owlCarousel) return;
         $('.owl-carousel').owlCarousel({
             animateOut: 'fadeOut',
             animateIn: 'fadeIn',
@@ -254,28 +256,3 @@ $(document).ready(function() {
     }
 });
 
-$(document).ready(function() {
-    if (!document.getElementById('blogtable')) return;
-    $('#blogtable').DataTable( {
-        "oLanguage": {
-            "sSearch": "Filter Blog:",
-            "sZeroRecords": " No matching blog found :( ",
-        },
-        "columnDefs": [
-            {
-                "targets": [ 1 ],
-                "visible": false,
-            },
-            {
-                "targets": [ 3 ],
-                "visible": false
-            }
-        ],
-        "iDisplayLength": 25,
-    "lengthMenu": [[10, 25, 50, -1], [10, 25, 50, "All"]],
-    } );
-
-    $('#show-hidden-search').click(function() {
-        $('.hidden-search').slideToggle("fast");
-      });
-} );
