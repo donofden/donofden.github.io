@@ -1,0 +1,19 @@
+# DonOfDen website – agent operating instructions
+
+## Scope
+This is the **public** personal website repository. Preserve existing pages, URLs, blog posts and galleries. Do not change profile facts, analytics, personal photographs or publish new content without owner direction. Do not place private repository content or credentials here, even on a branch.
+
+## Start here
+- Read `.github/copilot-instructions.md` and `.agents/context.md` (architecture, conventions and open work).
+- Choose an appropriate role in `.github/agents/` and follow its linked skill in `.agents/skills/`.
+- Inspect actual code, default branch, workflows, requirements and existing tests before editing; these take precedence over stale documentation.
+- Keep each PR narrow; never force-push, bypass checks or merge unrelated changes. For automated sessions, deploy only when the owner has authorised deployment and validation passes.
+
+## Verification
+Use the Ruby version in `.ruby-version` and the locked bundle. Run `bundle install`, `JEKYLL_ENV=production bundle exec jekyll build` and relevant browser/link/accessibility checks. Report any check not run. Inspect generated `_site` for private material. Never commit `_site`, local tokens or build caches. For security/dependency PRs inspect the full diff and review the current head checks; ensure release/deployment status rather than assuming merge means live.
+
+## FlightDeck
+FlightDeck by DonOfDen is a standalone, responsive, static educational section under `/aviation/`. Publish only owner-approved original learning notes, illustrations, animations and practical examples. Never publish training logs, expenses, personal instructor questions or feedback, or proprietary textbook content; do not map or advertise a specific syllabus. Do not claim to provide official instruction or certification. Keep private learning repository separate; use a content allowlist, not recursive copying. Review all content and image provenance before publication.
+
+## Security
+Prefer local, maintained libraries; check advisories and licenses; pin CI actions; minimise tokens and workflow permissions. Escape untrusted metadata, avoid DOM HTML injection and mixed content; use safe external links. Never disclose secrets or retrieve private records for publishing. Record findings in PRs without sensitive details.
