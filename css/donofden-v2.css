@@ -205,3 +205,5 @@
 @media (max-width: 1000px) { .dd-insights-filters { grid-template-columns: 1fr 1fr; } .dd-insights-filters > div:first-child { grid-column: 1 / -1; } }
 @media (max-width: 768px) { .dd-insights, .dd-article { padding: 75px 18px 35px; } }
 @media (max-width: 620px) { .dd-project-grid, .dd-insights-grid, .dd-insights-filters { grid-template-columns: 1fr; } .dd-insight-card, .dd-project-card { padding: 18px; } }
+
+.dd-insights-follow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }

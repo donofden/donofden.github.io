@@ -95,3 +95,6 @@ th { background: #eaf1f7; }
 @media (max-width: 1100px) { .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hero { grid-template-columns: 1fr; } .hero-visual { max-width: 500px; } }
 @media (max-width: 760px) { .shell { display: block; } .sidebar { position: static; height: auto; padding: 1rem; } .brand { padding: 0; } .menu-toggle:not([hidden]) { display: block; margin-top: 1rem; align-self: flex-start; } .navigation { margin-top: 1rem; } .sidebar-footer { margin-top: 1rem; } .topbar { height: 50px; } .topic-grid { grid-template-columns: 1fr; } .content { padding: 1rem; } .hero { gap: 1.2rem; } .lesson-heading h1 { font-size: 2.25rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+
+/* Keep the native search result announcement in its own row. */
+#search-status { display: block; }
