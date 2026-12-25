@@ -32,12 +32,25 @@ const server = http.createServer((req, res) => {
     await page.goto(base + '/', { waitUntil: 'load' });
     await page.waitForFunction(() => !!window.jQuery && !!jQuery('.flexslider').data('flexslider'));
     assert.equal(await page.evaluate(() => jQuery.fn.jquery), '3.7.1');
-    assert.match(await page.locator('.position').innerText(), /Technical Engineering Manager/i);
+    assert.equal(await page.locator('.position').innerText(), 'Technical Engineer Manager');
+    assert.equal(await page.locator('#navbar a[href="/travels"], #navbar a[href="/gallery"]').count(), 0);
     await page.locator('[aria-controls="collapseTwo"]').evaluate(el => el.click());
     assert.equal(await page.locator('#collapseTwo').evaluate(el => el.classList.contains('in')), true);
     assert.equal(await page.locator('#collapseOne').evaluate(el => el.classList.contains('in')), false);
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.locator('.js-colorlib-nav-toggle').evaluate(el => el.click());
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.locator('.js-colorlib-nav-toggle').click();
+    assert.equal(await page.locator('body').evaluate(el => el.classList.contains('offcanvas')), true);
+    const drawer = page.locator('#colorlib-aside');
+    await page.waitForFunction(() => document.querySelector('#colorlib-aside').getBoundingClientRect().left >= -1);
+    assert.ok(await drawer.evaluate(el => el.scrollHeight > el.clientHeight), 'Small-screen drawer should be scrollable');
+    await drawer.hover();
+    await page.mouse.wheel(0, 1500);
+    await page.waitForFunction(() => ['Instagram', 'Facebook'].every(label => {
+      const link = document.querySelector('#colorlib-aside a[aria-label="' + label + '"]');
+      const rect = link.getBoundingClientRect();
+      return rect.top >= 0 && rect.bottom <= innerHeight;
+    }));
+    assert.ok(await drawer.evaluate(el => el.scrollTop > 0));
     assert.equal(await page.locator('body').evaluate(el => el.classList.contains('offcanvas')), true);
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('body').evaluate(el => el.classList.contains('offcanvas')), false);
@@ -61,7 +74,8 @@ const server = http.createServer((req, res) => {
     await page.goto(base + '/', { waitUntil: 'load' });
     const aviationLink = page.locator('a[href="/aviation/"]');
     assert.equal(await aviationLink.count(), 1);
-    assert.equal(await aviationLink.textContent(), 'Aviation');
+    assert.equal((await aviationLink.textContent()).trim(), 'Aviation');
+    assert.equal(await aviationLink.locator('.fa-plane').count(), 1);
     assert.equal(await aviationLink.getAttribute('target'), '_blank');
     assert.equal(await aviationLink.getAttribute('rel'), 'noopener noreferrer');
     const [aviationTab] = await Promise.all([
