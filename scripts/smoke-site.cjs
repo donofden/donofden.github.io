@@ -30,21 +30,26 @@ const server = http.createServer((req, res) => {
     // Test local functionality without sending requests to analytics or external providers.
     await page.route('**/*', route => route.request().url().startsWith(base + '/') ? route.continue() : route.abort());
     await page.goto(base + '/', { waitUntil: 'load' });
-    await page.waitForFunction(() => !!window.jQuery && !!jQuery('.flexslider').data('flexslider'));
+    await page.waitForFunction(() => !!window.jQuery);
+    assert.equal(await page.locator('#home .dd-hero-photo img').count(), 1);
+    await page.locator('#home .dd-hero-photo img').evaluate(img => img.decode());
+    assert.equal(await page.locator('#home .flexslider, #home a[href*="gallery"]').count(), 0);
+    assert.deepEqual((await page.locator('#navbar a').allTextContents()).map(x=>x.trim()), ['Home','About Me','Career','Education','Projects','Insights','Aviation','Connect']);
+    assert.equal(await page.locator('#connect a').count(), 6);
+    assert.equal(await page.locator('#education').getByText(/MBA|Master of Business Administration/i).count(), 0);
     assert.equal(await page.evaluate(() => jQuery.fn.jquery), '3.7.1');
     assert.equal(await page.locator('.position').innerText(), 'Technical Engineer Manager');
     assert.equal(await page.locator('#navbar a[href="/travels"], #navbar a[href="/gallery"]').count(), 0);
     assert.equal(await page.locator('#collapseAviation').evaluate(el => el.classList.contains('in')), true);
     assert.match(await page.locator('#collapseAviation').textContent(), /Student Pilot – Ulster Flying Club/);
-    await page.locator('[aria-controls="collapseOne"]').evaluate(el => el.click());
+    await page.locator('[aria-controls="collapseTwo"]').evaluate(el => el.click());
     assert.equal(await page.locator('#collapseAviation').evaluate(el => el.classList.contains('in')), false);
-    assert.equal(await page.locator('#collapseOne').evaluate(el => el.classList.contains('in')), true);
+    assert.equal(await page.locator('#collapseTwo').evaluate(el => el.classList.contains('in')), true);
     await page.locator('[aria-controls="collapseAviation"]').evaluate(el => el.click());
     assert.equal(await page.locator('#collapseAviation').evaluate(el => el.classList.contains('in')), true);
-    await page.locator('[aria-controls="collapseTwo"]').evaluate(el => el.click());
-    assert.equal(await page.locator('#collapseTwo').evaluate(el => el.classList.contains('in')), true);
-    assert.equal(await page.locator('#collapseOne').evaluate(el => el.classList.contains('in')), false);
+    assert.equal(await page.locator('#collapseTwo').evaluate(el => el.classList.contains('in')), false);
     await page.setViewportSize({ width: 320, height: 568 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth), true);
     await page.locator('.js-colorlib-nav-toggle').click();
     assert.equal(await page.locator('body').evaluate(el => el.classList.contains('offcanvas')), true);
     const drawer = page.locator('#colorlib-aside');
@@ -127,6 +132,6 @@ const server = http.createServer((req, res) => {
     assert.equal(await page.locator('#topic-navigation').isVisible(), false);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth), true);
     assert.deepEqual(errors, [], 'Unexpected uncaught page errors');
-    console.log('Passed: homepage, updated role, carousel, mobile menu, accordion, hash handling, blog table/search, gallery plugin, FlightDeck navigation, search, animations, recall, deep links and mobile layout.');
+    console.log('Passed: homepage, updated role, static hero, navigation, mobile menu, accordion, hash handling, blog table/search, gallery plugin, FlightDeck navigation, search, animations, recall, deep links and mobile layout.');
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });
