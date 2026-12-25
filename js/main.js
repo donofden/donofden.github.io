@@ -133,7 +133,7 @@
 
     var educationAccordion = function() {
         var buttons = document.querySelectorAll('#accordion [data-education-toggle]');
-        var validIds = ['collapseOne', 'collapseTwo', 'collapseThree', 'collapseFour'];
+        var validIds = ['collapseAviation', 'collapseOne', 'collapseTwo', 'collapseThree', 'collapseFour'];
         buttons.forEach(function(button) {
             button.addEventListener('click', function(event) {
                 event.preventDefault();
