@@ -112,8 +112,9 @@
         $(document).click(function(e) {
             if (!$(e.target).closest('#colorlib-aside, .js-colorlib-nav-toggle').length) setMenu(false);
         });
-        $(window).scroll(function() {
-            if ($('body').hasClass('offcanvas')) setMenu(false);
+        // The drawer scrolls independently; do not close it when mobile browser chrome changes.
+        window.matchMedia('(max-width: 768px)').addEventListener('change', event => {
+            if (!event.matches) setMenu(false);
         });
     };
 
