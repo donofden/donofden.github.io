@@ -1,43 +1,23 @@
-<section class="colorlib-projects" id="projects" data-section="projects">
-    <div class="colorlib-narrow-content">
-        <div class="row">
-            <div class="col-md-12">
-                    <h2 {% if site.style == 'dark' %}class="text-white"{% endif %}>My Projects</h2>
-                    <p class="f4 mb-4 {% if site.style == 'dark' %}text-white{% else %}text-gray{% endif %}">GitHub repositories that I've built.</p>
-                    <div class="d-sm-flex flex-wrap gutter-condensed mb-4">
-                    {% if site.projects.sort_by == 'stars' %}
-                        {% assign sort_order = 'stargazers_count', 'last' %}
-                    {% else %}
-                        {% assign sort_order = 'pushed_at' %}
-                    {% endif %}
-
-                    {% if site.projects.exclude.archived && site.projects.exclude.forks %}
-                        {% assign filtered_repos = site.github.public_repositories | where:'archived', false | where:'fork', false | sort: sort_order | reverse %}
-                    {% elsif site.projects.exclude.archived %}
-                        {% assign filtered_repos = site.github.public_repositories | where:'archived', false | sort: sort_order | reverse %}
-                    {% elsif site.projects.exclude.forks %}
-                        {% assign filtered_repos = site.github.public_repositories | where:'fork', false | sort: sort_order | reverse %}
-                    {% else %}
-                        {% assign filtered_repos = site.github.public_repositories | sort: sort_order | reverse %}
-                    {% endif %}
-
-                    {% for repository in filtered_repos %}
-                        {% unless site.projects.exclude.projects contains repository.name %}
-                        {% if site.projects.show %}
-                            {% if site.projects.show contains repository.name %}
-                            <div class="col-sm-6 col-md-12 col-lg-6 col-xl-4 mb-3 box-part">
-                                {% include repo-card.html %}
-                            </div>
-                            {% endif %}
-                        {% else %}
-                        <div class="col-sm-6 col-md-12 col-lg-6 col-xl-4 mb-3 box-part">
-                            {% include repo-card.html %}
-                        </div>
-                        {% endif %}
-                        {% endunless %}
-                    {% endfor %}
-                    </div>
-            </div>
-        </div>
+<section class="colorlib-projects dd-profile-section" id="projects" data-section="projects" aria-labelledby="projects-heading">
+  <div class="colorlib-narrow-content">
+    <h2 class="colorlib-heading" id="projects-heading">Public projects</h2>
+    <p class="dd-section-lead">A selection of my public work and learning resources.</p>
+    <div class="dd-project-grid">
+      <article class="dd-project-card">
+        <span class="dd-profile-icon"><i class="fa fa-plane" aria-hidden="true"></i></span>
+        <h3>FlightDeck by DonOfDen</h3>
+        <p>Original aviation learning notes, illustrations and interactive revision resources from my student-pilot journey.</p>
+        <ul class="dd-focus-list" aria-label="Topics"><li>Aviation</li><li>Interactive learning</li></ul>
+        <a class="dd-text-link" href="/aviation/" target="_blank" rel="noopener noreferrer">Explore FlightDeck <span class="dd-sr-only">(opens in a new tab)</span><i class="fa fa-external-link" aria-hidden="true"></i></a>
+      </article>
+      <article class="dd-project-card">
+        <span class="dd-profile-icon"><i class="fa fa-code" aria-hidden="true"></i></span>
+        <h3>DonOfDen website</h3>
+        <p>My open-source personal website, built on Jekyll and published with GitHub Pages.</p>
+        <ul class="dd-focus-list" aria-label="Technologies"><li>Jekyll</li><li>HTML &amp; CSS</li><li>JavaScript</li></ul>
+        <a class="dd-text-link" href="https://github.com/donofden/donofden.github.io" target="_blank" rel="noopener noreferrer">View public repository <span class="dd-sr-only">(opens in a new tab)</span><i class="fa fa-external-link" aria-hidden="true"></i></a>
+      </article>
     </div>
+    <a class="dd-text-link" href="https://github.com/donofden" target="_blank" rel="noopener noreferrer"><i class="fa fa-github" aria-hidden="true"></i> More on GitHub <span class="dd-sr-only">(opens in a new tab)</span></a>
+  </div>
 </section>
