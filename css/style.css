@@ -92,11 +92,14 @@ figure figcaption {
 }
 #colorlib-aside {
 	padding-top: 2em;
-	padding-bottom: 40px;
+	padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
 	float: left;
 	width: 300px;
 	position: fixed;
-	overflow-y: scroll;
+	top: 0;
+	bottom: 0;
+	overflow-y: auto;
+	overscroll-behavior-y: contain;
 	z-index: 1001;
 	background: #f2f3f7;
 	-webkit-transition: 0.5s;
@@ -111,14 +114,17 @@ figure figcaption {
 }
 
 @media screen and (max-width: 768px) {
+	body {
+		--mobile-menu-width: min(300px, calc(100vw - 56px));
+	}
 	#colorlib-aside {
-		width: 300px;
-		-moz-transform: translateX(-300px);
-		-webkit-transform: translateX(-300px);
-		-ms-transform: translateX(-300px);
-		-o-transform: translateX(-300px);
-		transform: translateX(-300px);
-		padding-top: 4em;
+		width: var(--mobile-menu-width);
+		height: 100dvh;
+		transform: translateX(-100%);
+		visibility: hidden;
+		padding-top: 2em;
+		-webkit-overflow-scrolling: touch;
+		touch-action: pan-y;
 	}
 }
 #colorlib-aside .author-img {
@@ -135,7 +141,7 @@ figure figcaption {
 	display: block;
 	margin-bottom: 2em;
 	font-size: 12px;
-	text-transform: uppercase;
+	text-transform: none;
 }
 #colorlib-aside #colorlib-logo {
 	text-align: right;
@@ -259,6 +265,11 @@ figure figcaption {
 }
 #colorlib-aside .colorlib-footer ul li a {
 	/*color: rgba(255, 255, 255, 0.3);*/
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 36px;
+	min-height: 40px;
 	padding: 4px;
 }
 #colorlib-aside .colorlib-footer ul li a:hover,
@@ -428,28 +439,19 @@ figure figcaption {
 		width: 100%;
 	}
 }
-body.offcanvas {
-	overflow-x: hidden;
-}
-body.offcanvas #colorlib-aside {
-	-moz-transform: translateX(0);
-	-webkit-transform: translateX(0);
-	-ms-transform: translateX(0);
-	-o-transform: translateX(0);
-	transform: translateX(0);
-	width: 300px;
-	background: #f2f3f7;
-	z-index: 999;
-	position: fixed;
-}
-body.offcanvas #colorlib-main,
-body.offcanvas .colorlib-nav-toggle {
-	top: 0;
-	-moz-transform: translateX(300px);
-	-webkit-transform: translateX(300px);
-	-ms-transform: translateX(300px);
-	-o-transform: translateX(300px);
-	transform: translateX(300px);
+@media screen and (max-width: 768px) {
+	body.offcanvas {
+		overflow: hidden;
+	}
+	body.offcanvas #colorlib-aside {
+		transform: translateX(0);
+		visibility: visible;
+	}
+	body.offcanvas #colorlib-main,
+	body.offcanvas .colorlib-nav-toggle {
+		top: 0;
+		transform: translateX(var(--mobile-menu-width));
+	}
 }
 .colorlib-narrow-content {
 	padding: 0 2.5em;
@@ -2024,4 +2026,9 @@ button.colorlib-nav-toggle {
 button.colorlib-nav-toggle:focus-visible {
 	outline: 2px solid #205a94;
 	outline-offset: -3px;
+}
+
+#colorlib-aside a:focus-visible {
+	outline: 2px solid #205a94;
+	outline-offset: 2px;
 }
