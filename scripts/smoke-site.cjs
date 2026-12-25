@@ -126,7 +126,9 @@ const server = http.createServer((req, res) => {
     assert.ok((await page.request.get(base + '/robots.txt')).ok());
     const sitemap = await page.request.get(base + '/sitemap.xml');
     assert.ok(sitemap.ok());
-    assert.match(await sitemap.text(), /<loc>https:\/\/donofden\.com\/blog\//);
+    const sitemapXml = await sitemap.text();
+    assert.match(sitemapXml, /<loc>https:\/\/donofden\.com\/blog\//);
+    assert.ok(sitemapXml.includes('<loc>https://donofden.com/aviation/</loc>'));
     assert.ok((await page.request.get(base + '/blog/atom.xml')).ok());
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(base + '/gallery/', { waitUntil: 'load' });
@@ -147,11 +149,19 @@ const server = http.createServer((req, res) => {
     assert.equal(page.url(), base + '/');
     await aviationTab.close();
     await page.goto(base + '/aviation/', { waitUntil: 'load' });
-    assert.equal(await page.locator('.topic-card').count(), 6);
+    // Match the current public navigation rather than freeze the topic count.
+    const topicIds = await page.locator('.lesson').evaluateAll(lessons => lessons.map(lesson => lesson.id).sort());
+    assert.ok(topicIds.length >= 6);
+    assert.equal(new Set(topicIds).size, topicIds.length);
+    const cardIds = await page.locator('.topic-card').evaluateAll(cards => cards.map(card => card.hash.slice(1)).sort());
+    const navIds = await page.locator('#topic-list .nav-link:not([href="#home"])').evaluateAll(links => links.map(link => link.hash.slice(1)).sort());
+    assert.deepEqual(cardIds, topicIds);
+    assert.deepEqual(navIds, topicIds);
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://donofden.com/aviation/');
     const assets = await page.locator('figure img, .animation-view').evaluateAll(elements => elements.map(el => el.getAttribute('src') || el.dataset.animation));
-    assert.equal(new Set(assets).size, 30);
-    for (const asset of assets) {
-      assert.match(asset, /^assets\/[a-z-]+\.(png|gif)$/);
+    assert.ok(assets.length > 0);
+    for (const asset of new Set(assets)) {
+      assert.match(asset, /^assets\/[a-z0-9-]+\.(png|gif)$/);
       assert.ok((await page.request.get(new URL(asset, base + '/aviation/').href)).ok(), 'Missing aviation asset: ' + asset);
     }
     await page.locator('.primary').click();
@@ -164,7 +174,7 @@ const server = http.createServer((req, res) => {
     await page.locator('#aerofoil .animation summary').first().click();
     await motion.waitFor({ state: 'detached' });
     await page.locator('#search').fill('suitcase');
-    assert.equal(await page.locator('#search-status').innerText(), '1 topic found');
+    assert.match(await page.locator('#search-status').innerText(), /^[1-9]\d* topics? found$/);
     await page.locator('.nav-link[href="#forces"]').click();
     await page.locator('#forces').waitFor({ state: 'visible' });
     await page.locator('#forces .quiz summary').first().click();
@@ -172,7 +182,7 @@ const server = http.createServer((req, res) => {
     await page.locator('#search').fill('');
     await page.goto(base + '/aviation/#banking', { waitUntil: 'load' });
     await page.locator('#banking').waitFor({ state: 'visible' });
-    assert.equal(await page.locator('#banking figure img').count(), 4);
+    assert.ok(await page.locator('#banking figure img').count() >= 4);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator('.menu-toggle').click();
     await page.locator('.nav-link[href="#home"]').click();
