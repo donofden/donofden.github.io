@@ -99,8 +99,6 @@
         $('.js-colorlib-nav-toggle').on('click', function(event) {
             event.preventDefault();
             setMenu(!$('body').hasClass('offcanvas'));
-        }).on('keydown', function(event) {
-            if (event.key === ' ') { event.preventDefault(); this.click(); }
         });
         $(document).on('keydown', function(event) {
             if (event.key === 'Escape' && $('body').hasClass('offcanvas')) {
@@ -122,7 +120,7 @@
     var clickMenu = function() {
         $('#navbar a[data-nav-section]').on('click', function(event) {
             var section = this.dataset.navSection;
-            if (sectionNames.indexOf(section) === -1) return;
+            if (!sectionNames.includes(section)) return;
             var target = document.querySelector('[data-section="' + section + '"]');
             if (!target) return; // normal link navigates to the homepage section
             event.preventDefault();
@@ -139,11 +137,11 @@
             button.addEventListener('click', function(event) {
                 event.preventDefault();
                 var id = button.getAttribute('aria-controls');
-                if (validIds.indexOf(id) === -1) return;
+                if (!validIds.includes(id)) return;
                 var wasOpen = document.getElementById(id).classList.contains('in');
                 buttons.forEach(function(other) {
                     var panelId = other.getAttribute('aria-controls');
-                    if (validIds.indexOf(panelId) === -1) return;
+                    if (!validIds.includes(panelId)) return;
                     var open = other === button && !wasOpen;
                     document.getElementById(panelId).classList.toggle('in', open);
                     other.classList.toggle('collapsed', !open);
@@ -279,12 +277,12 @@ $(document).ready(function() {
     var path = window.location.pathname.split('/')[1];
     var pages = ['blog', 'travels', 'gallery'];
     var sections = ['home', 'about', 'projects', 'experience', 'education', 'quotes'];
-    if (pages.indexOf(path) !== -1) {
+    if (pages.includes(path)) {
         $('#navbar ul li').removeClass('active');
         $('#navbar a[data-nav-section="' + path + '"]').parent().addClass('active');
     } else {
         var section = window.location.hash.slice(1);
-        if (sections.indexOf(section) === -1) return;
+        if (!sections.includes(section)) return;
         var target = document.querySelector('[data-section="' + section + '"]');
         if (target) $('html, body').animate({scrollTop: $(target).offset().top - 55}, 500);
     }

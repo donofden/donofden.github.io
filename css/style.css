@@ -2015,3 +2015,13 @@ img[alt=blog-head-image] { width:100%; }
 	padding-top: 10px !important;
 	padding-bottom: 10px !important;
 }
+/* Use a native navigation button with an explicit keyboard focus indicator. */
+button.colorlib-nav-toggle {
+	background: transparent;
+	border: 0;
+	line-height: 1;
+}
+button.colorlib-nav-toggle:focus-visible {
+	outline: 2px solid #205a94;
+	outline-offset: -3px;
+}
