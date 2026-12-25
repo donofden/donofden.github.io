@@ -34,6 +34,13 @@ const server = http.createServer((req, res) => {
     assert.equal(await page.evaluate(() => jQuery.fn.jquery), '3.7.1');
     assert.equal(await page.locator('.position').innerText(), 'Technical Engineer Manager');
     assert.equal(await page.locator('#navbar a[href="/travels"], #navbar a[href="/gallery"]').count(), 0);
+    assert.equal(await page.locator('#collapseAviation').evaluate(el => el.classList.contains('in')), true);
+    assert.match(await page.locator('#collapseAviation').textContent(), /Student Pilot – Ulster Flying Club/);
+    await page.locator('[aria-controls="collapseOne"]').evaluate(el => el.click());
+    assert.equal(await page.locator('#collapseAviation').evaluate(el => el.classList.contains('in')), false);
+    assert.equal(await page.locator('#collapseOne').evaluate(el => el.classList.contains('in')), true);
+    await page.locator('[aria-controls="collapseAviation"]').evaluate(el => el.click());
+    assert.equal(await page.locator('#collapseAviation').evaluate(el => el.classList.contains('in')), true);
     await page.locator('[aria-controls="collapseTwo"]').evaluate(el => el.click());
     assert.equal(await page.locator('#collapseTwo').evaluate(el => el.classList.contains('in')), true);
     assert.equal(await page.locator('#collapseOne').evaluate(el => el.classList.contains('in')), false);
@@ -72,7 +79,7 @@ const server = http.createServer((req, res) => {
     await page.goto(base + '/gallery/', { waitUntil: 'load' });
     await page.waitForFunction(() => !!jQuery.fn.nanogallery2 && document.querySelector('#nanogallery2').children.length > 0);
     await page.goto(base + '/', { waitUntil: 'load' });
-    const aviationLink = page.locator('a[href="/aviation/"]');
+    const aviationLink = page.locator('#navbar a[href="/aviation/"]');
     assert.equal(await aviationLink.count(), 1);
     assert.equal((await aviationLink.textContent()).trim(), 'Aviation');
     assert.equal(await aviationLink.locator('.fa-plane').count(), 1);
