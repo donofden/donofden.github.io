@@ -59,7 +59,19 @@ const server = http.createServer((req, res) => {
     await page.goto(base + '/gallery/', { waitUntil: 'load' });
     await page.waitForFunction(() => !!jQuery.fn.nanogallery2 && document.querySelector('#nanogallery2').children.length > 0);
     await page.goto(base + '/', { waitUntil: 'load' });
-    assert.equal(await page.locator('a[href="/aviation/"]').count(), 1);
+    const aviationLink = page.locator('a[href="/aviation/"]');
+    assert.equal(await aviationLink.count(), 1);
+    assert.equal(await aviationLink.innerText(), 'Aviation');
+    assert.equal(await aviationLink.getAttribute('target'), '_blank');
+    assert.equal(await aviationLink.getAttribute('rel'), 'noopener noreferrer');
+    const [aviationTab] = await Promise.all([
+      page.waitForEvent('popup'),
+      aviationLink.click()
+    ]);
+    await aviationTab.waitForURL(base + '/aviation/');
+    await aviationTab.locator('.topic-grid').waitFor();
+    assert.equal(page.url(), base + '/');
+    await aviationTab.close();
     await page.goto(base + '/aviation/', { waitUntil: 'load' });
     assert.equal(await page.locator('.topic-card').count(), 6);
     const assets = await page.locator('figure img, .animation-view').evaluateAll(elements => elements.map(el => el.getAttribute('src') || el.dataset.animation));
