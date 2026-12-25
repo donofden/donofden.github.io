@@ -124,7 +124,9 @@ const server = http.createServer((req, res) => {
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), blogLinks[0].replace(base, 'https://donofden.com'));
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth), true);
     assert.ok((await page.request.get(base + '/robots.txt')).ok());
-    assert.ok((await page.request.get(base + '/sitemap.xml')).ok());
+    const sitemap = await page.request.get(base + '/sitemap.xml');
+    assert.ok(sitemap.ok());
+    assert.match(await sitemap.text(), /<loc>https:\/\/donofden\.com\/blog\//);
     assert.ok((await page.request.get(base + '/blog/atom.xml')).ok());
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(base + '/gallery/', { waitUntil: 'load' });

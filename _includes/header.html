@@ -15,14 +15,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {% assign seo_title = page.title | default: site.title %}
     {% assign seo_description = page.description | default: site.description | strip_html | strip_newlines | truncate: 160 %}
-    {% assign canonical_url = page.url | replace: '/index.html', '/' | absolute_url %}
-    {% assign social_image = '/images/donofden.jpg' | absolute_url %}
+    {% assign canonical_path = page.url | replace: '/index.html', '/' %}
+    {% assign canonical_url = site.url | append: canonical_path %}
+    {% assign social_image = site.url | append: '/images/donofden.jpg' %}
     <title>{{ seo_title | escape }}</title>
     <meta name="description" content="{{ seo_description | escape }}">
     <meta name="author" content="Aravind Kumar G">
     <meta name="robots" content="index,follow">
     <link rel="canonical" href="{{ canonical_url | escape }}">
-    <link rel="alternate" type="application/atom+xml" title="DonOfDen Insights" href="{{ '/blog/atom.xml' | absolute_url | escape }}">
+    <link rel="alternate" type="application/atom+xml" title="DonOfDen Insights" href="{{ site.url | append: '/blog/atom.xml' | escape }}">
     <meta property="og:title" content="{{ seo_title | escape }}">
     <meta property="og:description" content="{{ seo_description | escape }}">
     <meta property="og:image" content="{{ social_image | escape }}">

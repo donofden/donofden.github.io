@@ -2,6 +2,7 @@ name: Aravind Kumar, DonOfDen
 title: Aravind Kumar G | DonOfDen
 repository: donofden/donofden.github.io
 url: https://donofden.com
+baseurl: ""
 description: Engineering leadership, healthcare technology, AI-assisted engineering and aviation learning by Aravind Kumar G.
 markdown: kramdown
 permalink: /blog/:year/:month/:day/:title
