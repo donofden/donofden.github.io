@@ -5,13 +5,14 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 
 const root = path.resolve('_site');
-const mime = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff': 'font/woff', '.woff2': 'font/woff2' };
+const mime = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.woff': 'font/woff', '.woff2': 'font/woff2' };
 const server = http.createServer((req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
     let file = path.resolve(root, '.' + decodeURIComponent(url.pathname));
     if (file !== root && !file.startsWith(root + path.sep)) { res.writeHead(403).end(); return; }
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+    if (!fs.existsSync(file) && fs.existsSync(file + '.html')) file += '.html';
     if (!fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404).end(); return; }
     res.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream' });
     fs.createReadStream(file).pipe(res);
@@ -44,6 +45,12 @@ const server = http.createServer((req, res) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(base + '/blog/', { waitUntil: 'load' });
     await page.waitForFunction(() => jQuery.fn.dataTable.isDataTable('#blogtable'));
+    const blogLinks = await page.locator('.blog-list h1 a').evaluateAll(anchors => anchors.map(anchor => anchor.href));
+    assert.ok(blogLinks.length > 0);
+    for (const link of blogLinks) {
+      assert.ok(link.startsWith(base + '/'), 'Unexpected external blog route');
+      assert.ok((await page.request.get(link)).ok(), 'Broken rendered blog route: ' + link);
+    }
     assert.equal(await page.evaluate(() => jQuery.fn.dataTable.version), '1.13.11');
     await page.locator('#show-hidden-search button').evaluate(el => el.click());
     const first = await page.locator('#blogtable tbody tr td').first().innerText();
@@ -51,7 +58,42 @@ const server = http.createServer((req, res) => {
     assert.ok((await page.locator('#blogtable tbody').innerText()).includes(first));
     await page.goto(base + '/gallery/', { waitUntil: 'load' });
     await page.waitForFunction(() => !!jQuery.fn.nanogallery2 && document.querySelector('#nanogallery2').children.length > 0);
+    await page.goto(base + '/', { waitUntil: 'load' });
+    assert.equal(await page.locator('a[href="/aviation/"]').count(), 1);
+    await page.goto(base + '/aviation/', { waitUntil: 'load' });
+    assert.equal(await page.locator('.topic-card').count(), 6);
+    const assets = await page.locator('figure img, .animation-view').evaluateAll(elements => elements.map(el => el.getAttribute('src') || el.dataset.animation));
+    assert.equal(new Set(assets).size, 30);
+    for (const asset of assets) {
+      assert.match(asset, /^assets\/[a-z-]+\.(png|gif)$/);
+      assert.ok((await page.request.get(new URL(asset, base + '/aviation/').href)).ok(), 'Missing aviation asset: ' + asset);
+    }
+    await page.locator('.primary').click();
+    await page.locator('#aerofoil').waitFor({ state: 'visible' });
+    assert.equal(await page.locator('#home').isVisible(), false);
+    await page.locator('#aerofoil .animation summary').first().click();
+    const motion = page.locator('#aerofoil .animation-view img').first();
+    await motion.waitFor();
+    await motion.evaluate(img => img.decode());
+    await page.locator('#aerofoil .animation summary').first().click();
+    await motion.waitFor({ state: 'detached' });
+    await page.locator('#search').fill('suitcase');
+    assert.equal(await page.locator('#search-status').innerText(), '1 topic found');
+    await page.locator('.nav-link[href="#forces"]').click();
+    await page.locator('#forces').waitFor({ state: 'visible' });
+    await page.locator('#forces .quiz summary').first().click();
+    assert.equal(await page.locator('#forces .quiz details[open]').count(), 1);
+    await page.locator('#search').fill('');
+    await page.goto(base + '/aviation/#banking', { waitUntil: 'load' });
+    await page.locator('#banking').waitFor({ state: 'visible' });
+    assert.equal(await page.locator('#banking figure img').count(), 4);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('.menu-toggle').click();
+    await page.locator('.nav-link[href="#home"]').click();
+    await page.locator('#home').waitFor({ state: 'visible' });
+    assert.equal(await page.locator('#topic-navigation').isVisible(), false);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth), true);
     assert.deepEqual(errors, [], 'Unexpected uncaught page errors');
-    console.log('Passed: homepage, updated role, carousel, mobile menu, accordion, hash handling, blog table/search, gallery plugin.');
+    console.log('Passed: homepage, updated role, carousel, mobile menu, accordion, hash handling, blog table/search, gallery plugin, FlightDeck navigation, search, animations, recall, deep links and mobile layout.');
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });
