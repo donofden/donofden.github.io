@@ -11,10 +11,12 @@
 
 ## Open engineering work
 - Maintain dependency updates and confirm full Jekyll build for every PR.
-- Inventory vendored assets, including jQuery 2.1.4, Bootstrap JS/CSS 3.3.5, DataTables 1.10.19 and Modernizr 2.6.2. Verify advisories, upgrade or remove safely, and regression-test menu/gallery/table behaviour.
-- Audit remote resources, analytics/privacy, legacy publication shell scripts and Docker image; do not execute legacy publishing scripts without authorised review.
+- Main site: jQuery 3.7.1, DataTables 1.13.11, Bootstrap 3.4.1 CSS only. Bootstrap JavaScript removed from shared pages; navigation/education use scoped code. Sources: upstream jquery/jquery-dist@3.7.1, DataTables/Dist-DataTables(-DataTables)@1.13.11 and twbs/bootstrap@v3.4.1. Remaining: review old gallery/animation plugins, Modernizr and legacy standalone microsite; migrate Bootstrap CSS in a separate redesign.
+- Main page CSP limits objects/base/form destinations and upgrades insecure requests; it is not a strict script CSP. Review remaining external resources, analytics/privacy, legacy publication scripts and Docker image. Verify public Maps browser key has HTTP-referrer and API restrictions in Google Cloud; do not rotate without owner coordination.
 - Review default-branch protection and required checks with owner. Verify Pages hosting mode, HTTPS enforcement and deployment status.
 - Future: personal website refresh, GitHub profile separately, then FlightDeck. No content launch until owner review.
 
 ## Record changes
 Update this file when architecture, tooling, decisions or verified outstanding work changes. Record date, rationale, evidence and follow-up. Do not store personal/private data here.
+
+- CI includes pinned browser smoke tooling and real Chromium checks for homepage, sidebar, education, blog search and gallery. External services are intentionally blocked during smoke testing.

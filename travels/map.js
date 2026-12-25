@@ -193,16 +193,20 @@ function setMarker(map) {
                     $('<li />')
                     .attr('id','map-marker-' + i)
                     .attr('class','depot-result')
-                    .html(location['title'])
+                    .text(location['title'])
                 );
 
                 // Information on the Marker Click
-                var contentString = '<div class="info-window">' +
-                    '<h3>' + location['title'] + '</h3>' +
-                    '<div class="info-content">' +
-                    '<p>' + location['city'] + '.</p>' +
-                    '</div>' +
-                    '</div>';
+                var contentString = document.createElement('div');
+                contentString.className = 'info-window';
+                var heading = document.createElement('h3');
+                heading.textContent = location['title'];
+                var details = document.createElement('div');
+                details.className = 'info-content';
+                var city = document.createElement('p');
+                city.textContent = location['city'] + '.';
+                details.appendChild(city);
+                contentString.append(heading, details);
 
                 var infowindow = new google.maps.InfoWindow({
                     content: contentString,
@@ -276,7 +280,7 @@ function setMarker(map) {
         control.className = "dropDownItemDiv";
         control.title = options.title;
         control.id = options.id;
-        control.innerHTML = options.name;
+        control.textContent = options.name;
         console.log(options.action);
         google.maps.event.addDomListener(control,'click',options.action);
         return control;
@@ -305,10 +309,10 @@ function setMarker(map) {
          
          var control = document.createElement('DIV');
          control.className = 'dropDownControl';
-         control.innerHTML = options.name;
+         control.textContent = options.name;
          control.id = options.name;
          var arrow = document.createElement('IMG');
-         arrow.src = "http://maps.gstatic.com/mapfiles/arrow-down.png";
+         arrow.src = "https://maps.gstatic.com/mapfiles/arrow-down.png";
          arrow.className = 'dropDownArrow';
          control.appendChild(arrow);	      		
          container.appendChild(control);    

@@ -9,16 +9,18 @@
     gtag('config', 'G-NJ1QRCSFC3');
     </script>
     <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ page.title }}</title>
-    <meta name="description" content="Engineering Manager | Python | AWS | Healthcare Technology" />
-    <meta name="keywords" content="Aravind Kumar G, Engineering Manager, Software Engineer, Python, AWS, React.js, Belfast" />
+    <title>{{ page.title | escape }}</title>
+    <meta name="description" content="Technical Engineering Manager | Python | AWS | Healthcare Technology" />
+    <meta name="keywords" content="Aravind Kumar G, Technical Engineering Manager, Software Engineer, Python, AWS, React.js, Belfast" />
     <meta name="author" content="DonOfDen" />
-    <meta name="topic" content="Python / AWS / React.js Engineering Manager">
-    <meta name="summary" content="Engineering Manager | Data Platforms & Healthcare Technology">
-    <meta name="abstract" content="Engineering Manager | Python | AWS | Healthcare Technology">
-    <meta name="subject" content="Engineering Manager | Software Engineer">
+    <meta name="topic" content="Python / AWS / React.js Technical Engineering Manager">
+    <meta name="summary" content="Technical Engineering Manager | Data Platforms & Healthcare Technology">
+    <meta name="abstract" content="Technical Engineering Manager | Python | AWS | Healthcare Technology">
+    <meta name="subject" content="Technical Engineering Manager | Software Engineer">
     <meta name="copyright" content="DonOfDen">
     <meta name="language" content="English">
     <meta name="robots" content="index,follow" />
@@ -36,16 +38,16 @@
     <meta name="revisit-after" content="7 days">
     <meta name="google-site-verification" content="" />
     <!-- Open Graph data -->
-    <meta property="og:title" content="Aravind Kumar G | Engineering Manager | Portfolio" />
+    <meta property="og:title" content="Aravind Kumar G | Technical Engineering Manager | Portfolio" />
     <meta property="og:image" content="images/donofden.jpg" />
     <meta property="og:site_name" content="Aravind Kumar G Portfolio" />
-    <meta property="og:description" content="Engineering Manager at OptumUK, Belfast. Python, AWS, React.js. Portfolio of Aravind Kumar G." />
+    <meta property="og:description" content="Technical Engineering Manager at Enlivio Health (formerly Optum UK / EMIS), Belfast. Python, AWS, React.js. Portfolio of Aravind Kumar G." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://donofden.com/" />
     <!-- Twitter Card data -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Aravind Kumar G | Engineering Manager">
-    <meta name="twitter:description" content="Engineering Manager at OptumUK, Belfast. Python, AWS, React.js.">
+    <meta name="twitter:title" content="Aravind Kumar G | Technical Engineering Manager">
+    <meta name="twitter:description" content="Technical Engineering Manager at Enlivio Health (formerly Optum UK / EMIS), Belfast. Python, AWS, React.js.">
     <meta name="twitter:image" content="images/donofden.jpg">
     <!-- image must be at least 120x120px -->
     <meta name="twitter:site" content="@aravind_kumar_g">
@@ -71,7 +73,6 @@
     <link rel="shortcut icon" href="/images/favicon/favicon.ico">
     <link href="https://fonts.googleapis.com/css?family=Quicksand:300,400,500,700" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,400i,700" rel="stylesheet">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
     <link rel="stylesheet" href="/css/build.css">
     <!-- Animate.css -->
     <link rel="stylesheet" href="/css/animate.css">
@@ -89,7 +90,7 @@
     <!-- Theme style  -->
     <link rel="stylesheet" href="/css/style.css">
     <!-- DataTables  -->
-    <link rel="stylesheet" href="/css/jquery.dataTables.1.10.19.min.css">
+    <link rel="stylesheet" href="/css/jquery.dataTables.1.13.11.min.css">
     <!-- Nano Gallery 2 -->
     <link href="/css/nanogallery2/nanogallery2.min.css" rel="stylesheet" type="text/css">
     <!-- Modernizr JS -->

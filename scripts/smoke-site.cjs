@@ -1,0 +1,57 @@
+const assert = require('node:assert/strict');
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+const { chromium } = require('playwright');
+
+const root = path.resolve('_site');
+const mime = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff': 'font/woff', '.woff2': 'font/woff2' };
+const server = http.createServer((req, res) => {
+  try {
+    const url = new URL(req.url, 'http://localhost');
+    let file = path.resolve(root, '.' + decodeURIComponent(url.pathname));
+    if (file !== root && !file.startsWith(root + path.sep)) { res.writeHead(403).end(); return; }
+    if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+    if (!fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404).end(); return; }
+    res.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream' });
+    fs.createReadStream(file).pipe(res);
+  } catch { res.writeHead(400).end(); }
+});
+
+(async () => {
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const base = 'http://127.0.0.1:' + server.address().port;
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    // Test local functionality without sending requests to analytics or external providers.
+    await page.route('**/*', route => route.request().url().startsWith(base + '/') ? route.continue() : route.abort());
+    await page.goto(base + '/', { waitUntil: 'load' });
+    await page.waitForFunction(() => !!window.jQuery && !!jQuery('.flexslider').data('flexslider'));
+    assert.equal(await page.evaluate(() => jQuery.fn.jquery), '3.7.1');
+    assert.match(await page.locator('.position').innerText(), /Technical Engineering Manager/i);
+    await page.locator('[aria-controls="collapseTwo"]').evaluate(el => el.click());
+    assert.equal(await page.locator('#collapseTwo').evaluate(el => el.classList.contains('in')), true);
+    assert.equal(await page.locator('#collapseOne').evaluate(el => el.classList.contains('in')), false);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('.js-colorlib-nav-toggle').evaluate(el => el.click());
+    assert.equal(await page.locator('body').evaluate(el => el.classList.contains('offcanvas')), true);
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('body').evaluate(el => el.classList.contains('offcanvas')), false);
+    await page.goto(base + '/#%22%5D', { waitUntil: 'load' });
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(base + '/blog/', { waitUntil: 'load' });
+    await page.waitForFunction(() => jQuery.fn.dataTable.isDataTable('#blogtable'));
+    assert.equal(await page.evaluate(() => jQuery.fn.dataTable.version), '1.13.11');
+    await page.locator('#show-hidden-search button').evaluate(el => el.click());
+    const first = await page.locator('#blogtable tbody tr td').first().innerText();
+    await page.locator('#blogtable_filter input').fill(first);
+    assert.ok((await page.locator('#blogtable tbody').innerText()).includes(first));
+    await page.goto(base + '/gallery/', { waitUntil: 'load' });
+    await page.waitForFunction(() => !!jQuery.fn.nanogallery2 && document.querySelector('#nanogallery2').children.length > 0);
+    assert.deepEqual(errors, [], 'Unexpected uncaught page errors');
+    console.log('Passed: homepage, updated role, carousel, mobile menu, accordion, hash handling, blog table/search, gallery plugin.');
+  } finally { await browser.close(); server.close(); }
+})().catch(error => { console.error(error); server.close(); process.exitCode = 1; });
