@@ -23,7 +23,10 @@ jobs:
       - name: Run Lychee link checker
         uses: lycheeverse/lychee-action@82202e5e9c2f4ef1a55a3d02563e1cb6041e5332 # v2
         with:
-          # Check all markdown posts and HTML pages
+          # Check source post references and static pages. The rendered blog index
+          # and FlightDeck local routes/assets are checked in the browser smoke test.
+          # Embedded Instagram profiles can rate-limit automated requests; retain
+          # the user-facing link and exclude only the known profile URL.
           args: >-
             --verbose
             --no-progress
@@ -33,10 +36,12 @@ jobs:
             --exclude "twitter\.com"
             --exclude "facebook\.com"
             --exclude "stackoverflow\.com"
+            --exclude "instagram\.com/aravindkumarganesan/"
+            --root-dir "${{ github.workspace }}"
             --exclude "localhost"
             --exclude "127\.0\.0\.1"
             --exclude "maps\.googleapis\.com"
             './_posts/**/*.md'
             './*.html'
-            './blog/*.html'
+            './aviation/*.html'
           fail: true

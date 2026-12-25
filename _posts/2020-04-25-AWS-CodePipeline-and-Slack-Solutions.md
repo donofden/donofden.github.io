@@ -169,7 +169,7 @@ We are all done. Whenever this pipeline fails our CloudWatch Events will capture
 
 [Send Notification From AWS Code Pipeline to Slack](https://ritubhandaritechnicalside.wordpress.com/2017/09/28/get-notification-on-slack-from-code-pipeline/) for more details.
 
-[AWS CodePipeline & Slack integration](https://medium.com/@krishnakuntala/aws-codepipeline-slack-integration-41dfaff2414e) for more details.
+Original reference: Krishna Kuntala, *AWS CodePipeline & Slack integration*. For current guidance, see [AWS CodePipeline notification rules](https://docs.aws.amazon.com/codepipeline/latest/userguide/notification-rule-create.html).
 
 ## Future Goal
 
