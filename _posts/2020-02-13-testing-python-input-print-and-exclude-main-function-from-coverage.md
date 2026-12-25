@@ -78,7 +78,7 @@ def test_bar_no():
 
 ## Some usefull ressources
 
-Interesting one.. [Python Mocking 101: Fake It Before You Make It](https://www.fugue.co/blog/2016-02-11-python-mocking-101){:target="_blank"}
+Interesting one.. [Python Mocking 101: Fake It Before You Make It](https://snyk.io/blog/python-mocking-101/){:target="_blank"}
 
 [What is the purpose of mock objects?](https://stackoverflow.com/questions/3622455/what-is-the-purpose-of-mock-objects#3623574){:target="_blank"}
 
