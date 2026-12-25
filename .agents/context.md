@@ -14,7 +14,7 @@
 - Main site: jQuery 3.7.1, DataTables 1.13.11, Bootstrap 3.4.1 CSS only. Bootstrap JavaScript removed from shared pages; navigation/education use scoped code. Sources: upstream jquery/jquery-dist@3.7.1, DataTables/Dist-DataTables(-DataTables)@1.13.11 and twbs/bootstrap@v3.4.1. Remaining: review old gallery/animation plugins, Modernizr and legacy standalone microsite; migrate Bootstrap CSS in a separate redesign.
 - Main page CSP limits objects/base/form destinations and upgrades insecure requests; it is not a strict script CSP. Review remaining external resources, analytics/privacy, legacy publication scripts and Docker image. Verify public Maps browser key has HTTP-referrer and API restrictions in Google Cloud; do not rotate without owner coordination.
 - Review default-branch protection and required checks with owner. Verify Pages hosting mode, HTTPS enforcement and deployment status.
-- Future: personal website refresh, GitHub profile separately, then FlightDeck. No content launch until owner review.
+- FlightDeck owner-directed launch: standalone static page at `/aviation/` with scoped CSS and vanilla JavaScript. The approved initial release is limited to original flight-principles notes, reviewed standalone illustrations/animations and general revision questions; no training records, syllabus mapping, textbook extracts, instructor questions or private links.
 
 ## Record changes
 Update this file when architecture, tooling, decisions or verified outstanding work changes. Record date, rationale, evidence and follow-up. Do not store personal/private data here.
