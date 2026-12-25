@@ -37,7 +37,7 @@ jobs:
             --exclude "facebook\.com"
             --exclude "stackoverflow\.com"
             --exclude "instagram\.com/aravindkumarganesan/"
-            --root-dir .
+            --root-dir "${{ github.workspace }}"
             --exclude "localhost"
             --exclude "127\.0\.0\.1"
             --exclude "maps\.googleapis\.com"
