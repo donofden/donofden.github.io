@@ -9,6 +9,6 @@ layout: default
     {% if page.tags.size > 0 %}<ul class="dd-focus-list" aria-label="Topics">{% for tag in page.tags %}<li><a href="/blog/?tag={{ tag | downcase | url_encode }}">{{ tag | escape }}</a></li>{% endfor %}</ul>{% endif %}
   </header>
   <p class="dd-article-note">Originally published on {{ page.date | date: '%d %B %Y' }}. Technical examples may reflect earlier software versions.</p>
-  <div class="dd-article-body">{{ content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}</div>
+  <div class="dd-article-body">{{ content }}</div>
   <footer class="dd-article-footer"><a class="dd-text-link" href="/blog/">Explore more insights <span aria-hidden="true">→</span></a></footer>
 </article>

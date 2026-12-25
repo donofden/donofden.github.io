@@ -19,7 +19,7 @@ insights_page: true
     </select></div>
     <button type="button" id="insights-clear">Clear filters</button>
   </div>
-  <p id="insights-count" class="dd-insights-count" role="status" aria-live="polite">{{ site.posts.size }} articles</p>
+  <output id="insights-count" class="dd-insights-count" for="insights-search insights-topic" aria-live="polite">{{ site.posts.size }} articles</output>
   <div class="dd-insights-grid">
     {% for post in site.posts %}
     <article class="dd-insight-card" data-tags="{{ post.tags | join: '|' | downcase | escape }}">
@@ -27,7 +27,7 @@ insights_page: true
       <h2><a href="{{ post.url | escape }}">{{ post.title | escape }}</a></h2>
       <p class="dd-insight-description">{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 190 | escape }}</p>
       <ul class="dd-focus-list" aria-label="Topics">{% for tag in post.tags limit:4 %}<li>{{ tag | escape }}</li>{% endfor %}</ul>
-      <a class="dd-text-link" href="{{ post.url | escape }}" aria-label="Read {{ post.title | escape }}">Read article <span aria-hidden="true">→</span></a>
+      <a class="dd-text-link" href="{{ post.url | escape }}">Read article <span class="dd-sr-only">: {{ post.title | escape }}</span><span aria-hidden="true">→</span></a>
     </article>
     {% endfor %}
   </div>

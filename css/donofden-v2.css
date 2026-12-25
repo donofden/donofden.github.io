@@ -176,7 +176,7 @@
 .dd-insights-filters input, .dd-insights-filters select, .dd-insights-filters button { font: inherit; min-height: 44px; border: 1px solid #a9b8c9; border-radius: 8px; background: white; color: var(--dd-ink); padding: 9px 12px; font-size: 14px; max-width: 100%; }
 .dd-insights-filters input, .dd-insights-filters select { width: 100%; }
 .dd-insights-filters button { cursor: pointer; background: var(--dd-soft); font-weight: 600; }
-.dd-insights-count { color: var(--dd-muted); font-size: 14px; margin: 0 0 12px; }
+.dd-insights-count { display: block; color: var(--dd-muted); font-size: 14px; margin: 0 0 12px; }
 .dd-insight-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--dd-muted); font-size: 13px; line-height: 1.4; margin: 0 0 12px; }
 .dd-insight-card h2 { font-size: clamp(19px,2.1vw,23px); margin: 0 0 10px; }
 .dd-insight-card h2 a { color: var(--dd-ink); }
