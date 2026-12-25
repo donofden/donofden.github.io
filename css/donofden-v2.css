@@ -96,3 +96,62 @@
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .animate-box { opacity: 1; }
 }
+
+/* Professional profile, scoped to the main site's refreshed sections. */
+.dd-profile-section { border-top: 1px solid var(--dd-border); }
+.dd-profile-section h3, .dd-profile-section h4 { font-family: inherit; color: var(--dd-ink); font-weight: 650; letter-spacing: -.02em; line-height: 1.35; }
+.dd-section-lead { font-size: clamp(18px, 2vw, 22px); font-weight: 550; line-height: 1.5; color: var(--dd-muted); max-width: 700px; }
+.dd-subheading { margin: 30px 0 15px; font-size: 20px; }
+.dd-capability-grid, .dd-education-grid, .dd-school-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.dd-profile-card, .dd-qualification, .dd-career-card { border: 1px solid var(--dd-border); border-radius: 12px; padding: 20px; min-width: 0; background: white; }
+.dd-profile-icon { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 10px; background: #e9eff5; color: #315f87; font-size: 21px; flex: 0 0 44px; }
+.dd-profile-card h4 { font-size: 18px; margin: 15px 0 8px; }
+.dd-profile-card p, .dd-career-card > p:not(.dd-company), .dd-qualification > p:not(.dd-company) { color: var(--dd-muted); font-size: 14px; line-height: 1.65; margin-bottom: 0; }
+.dd-expertise-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.dd-expertise-grid > div, .dd-school-grid article { background: var(--dd-soft); border-radius: 11px; padding: 15px; }
+.dd-expertise-grid h4, .dd-school-grid h3 { margin: 0 0 12px; font-size: 15px; }
+.dd-focus-list { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 12px 0 0; padding: 0; }
+.dd-focus-list li { border-radius: 6px; color: #294764; background: white; border: 1px solid var(--dd-border); padding: 4px 8px; font-size: 12px; line-height: 1.4; }
+.dd-beyond { margin-top: 24px; padding: 20px; border-left: 3px solid #bd934e; border-radius: 0 10px 10px 0; background: #fbf7ef; }
+.dd-beyond h3 { font-size: 18px; margin: 0 0 8px; }
+.dd-beyond p { margin: 0 0 8px; }
+.dd-text-link { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 7px; min-height: 44px; font-weight: 650; color: #245c91; text-decoration: underline; text-underline-offset: 3px; }
+.dd-career-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1px; overflow: hidden; border-radius: 12px; border: 1px solid var(--dd-border); background: var(--dd-border); margin-top: 22px; }
+.dd-career-stats div { padding: 18px 15px; background: var(--dd-soft); }
+.dd-career-stats strong, .dd-career-stats span { display: block; }
+.dd-career-stats strong { font-size: 24px; color: var(--dd-ink); line-height: 1.3; font-weight: 750; }
+.dd-career-stats span { font-size: 13px; line-height: 1.4; color: var(--dd-muted); margin-top: 6px; }
+.dd-career-list { list-style: none; margin: 0; padding: 0 0 0 20px; position: relative; }
+.dd-career-list::before { content: ""; position: absolute; left: 5px; top: 18px; bottom: 22px; width: 2px; background: #dce3eb; }
+.dd-career-item { position: relative; margin: 0 0 12px; }
+.dd-career-item::before { content: ""; position: absolute; left: -19px; top: 21px; width: 10px; height: 10px; border: 2px solid #7896b0; background: white; border-radius: 50%; }
+.dd-current-role::before { background: #c3974d; border-color: #c3974d; }
+.dd-current-role .dd-career-card, .dd-qualification-flight { background: #f5f8fc; border-color: #b8cadb; }
+.dd-career-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--dd-muted); font-size: 12px; font-weight: 600; margin: 0 0 8px; }
+.dd-status { font-size: 12px; line-height: 1.4; font-weight: 650; color: #644719; background: #fff1d5; border: 1px solid #e9c98c; border-radius: 999px; padding: 4px 10px; }
+.dd-status-completed { color: #235c49; background: #e8f4ed; border-color: #b6d6c5; }
+.dd-career-card h4 { font-size: 19px; margin: 0 0 4px; }
+.dd-profile-section .dd-company { color: var(--dd-ink); font-size: 14px; font-weight: 600; margin: 0 0 10px; }
+.dd-history { margin: 16px 0 0; border: 1px solid var(--dd-border); border-radius: 11px; background: white; }
+.dd-history summary { min-height: 55px; padding: 13px 17px; cursor: pointer; font-weight: 650; color: var(--dd-ink); border-radius: 11px; }
+.dd-history summary small { display: inline-block; padding-left: 8px; font-weight: 400; color: var(--dd-muted); font-size: 12px; }
+.dd-history[open] summary { border-bottom: 1px solid var(--dd-border); border-radius: 11px 11px 0 0; }
+.dd-history .dd-career-list { margin: 15px 15px 3px; }
+.dd-recognition { margin-top: 32px; scroll-margin-top: 55px; }
+.dd-award { padding: 20px; display: flex; align-items: center; gap: 16px; border-radius: 12px; background: #fbf7ef; border: 1px solid #ead8b4; }
+.dd-award .dd-profile-icon { background: #f1dfb9; color: #795620; }
+.dd-award p { color: #795620; font-size: 13px; font-weight: 650; margin: 0 0 4px; }
+.dd-award h4 { font-size: 18px; margin: 0; }
+.dd-qualification-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.dd-qualification h3 { margin: 8px 0 10px; font-size: 20px; }
+.dd-qualification .dd-text-link { margin-top: 8px; font-size: 14px; }
+.dd-school-grid { padding: 16px; }
+.dd-school-grid p { margin: 0; font-size: 14px; color: var(--dd-muted); }
+@media (max-width: 1000px) { .dd-expertise-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 620px) {
+  .dd-capability-grid, .dd-education-grid, .dd-expertise-grid, .dd-school-grid, .dd-career-stats { grid-template-columns: 1fr; }
+  .dd-career-stats div { display: flex; gap: 12px; align-items: center; padding: 12px 15px; }
+  .dd-career-stats strong { flex: 0 0 90px; font-size: 20px; }
+  .dd-career-stats span { margin: 0; }
+  .dd-career-card, .dd-profile-card, .dd-qualification { padding: 16px; }
+}

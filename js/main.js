@@ -132,26 +132,6 @@
         });
     };
 
-    var educationAccordion = function() {
-        var buttons = document.querySelectorAll('#accordion [data-education-toggle]');
-        var validIds = ['collapseAviation', 'collapseTwo', 'collapseThree', 'collapseFour'];
-        buttons.forEach(function(button) {
-            button.addEventListener('click', function(event) {
-                event.preventDefault();
-                var id = button.getAttribute('aria-controls');
-                if (!validIds.includes(id)) return;
-                var wasOpen = document.getElementById(id).classList.contains('in');
-                buttons.forEach(function(other) {
-                    var panelId = other.getAttribute('aria-controls');
-                    if (!validIds.includes(panelId)) return;
-                    var open = other === button && !wasOpen;
-                    document.getElementById(panelId).classList.toggle('in', open);
-                    other.classList.toggle('collapsed', !open);
-                    other.setAttribute('aria-expanded', String(open));
-                });
-            });
-        });
-    };
 
     // Reflect scrolling in navigation
     var navActive = function(section) {
@@ -242,7 +222,7 @@
         burgerMenu();
 
         clickMenu();
-        educationAccordion();
+
         // navActive();
         navigationSection();
         // windowScroll();
