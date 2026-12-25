@@ -2,21 +2,9 @@
 layout: default
 title: DonOfDen's Blog
 ---
-<script type="text/javascript">
-    function rootPath() {
-        var pathName = window.location.pathname.split('/');
-        var root = '';
-        for(var i=0; i < pathName.length; i++){
-            root += "../";
-        }
-        return root;
-    }
-</script>
 <div class="main-banner">
     <div class="container">
-        <script>
-            document.write('<img src="' + rootPath() + 'images/donofden-blog.jpg" class="img-responsive" style="max-width: 1550%;">' );
-        </script>
+        <img src="/images/donofden-blog.jpg" class="img-responsive" style="max-width: 1550%;" alt="DonOfDen blog">
     </div>
 </div>
 <hr>
@@ -43,10 +31,10 @@ title: DonOfDen's Blog
             <tbody>
             {% for post in site.posts %}
                 <tr>
-                    <td><a href="{{ post.url }}" title="{{ post.title }}" target="_blank">{{ post.title }}</a></td>
-                    <td>{{ post.description }}</td>
+                    <td><a href="{{ post.url | escape }}" title="{{ post.title | escape }}" target="_blank" rel="noopener noreferrer">{{ post.title | escape }}</a></td>
+                    <td>{{ post.description | escape }}</td>
                     <td>{{ post.date | date_to_string }}</td>
-                    <td>{% for tag in post.tags %}{{ tag }} {% endfor %}</td>
+                    <td>{% for tag in post.tags %}{{ tag | escape }} {% endfor %}</td>
                 </tr>
             {% endfor %}
                 </tbody>
@@ -64,16 +52,16 @@ title: DonOfDen's Blog
     <br>
     <div class="blog-list">
     {% for post in site.posts %}
-    <h1><a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a></h1>
+    <h1><a href="{{ post.url | escape }}" title="{{ post.title | escape }}">{{ post.title | escape }}</a></h1>
         
-    <p>{{ post.description }}</p>
+    <p>{{ post.description | escape }}</p>
     <div>
-        <p>Author: <strong>{{ post.author }}</strong></p>
+        <p>Author: <strong>{{ post.author | escape }}</strong></p>
         <span class="badge badge-success">Posted {{ post.date | date_to_string }}</span>
         <div class="pull-right">
           {% for tag in post.tags %}
             <a href="#{{ tag | slugify }}">
-                <span class="label blog-label">{{ tag }}</span>
+                <span class="label blog-label">{{ tag | escape }}</span>
             </a>
           {% endfor %}
         </div>

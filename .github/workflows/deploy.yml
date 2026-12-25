@@ -39,6 +39,14 @@ jobs:
           test ! -e _site/AGENTS.md
           test ! -d _site/.agents
           test ! -d _site/.github
+      - name: Install browser smoke test tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/site-smoke" --no-save --package-lock=false --ignore-scripts playwright@1.62.1
+          "$RUNNER_TEMP/site-smoke/node_modules/.bin/playwright" install chromium
+      - name: Browser smoke tests
+        env:
+          NODE_PATH: ${{ runner.temp }}/site-smoke/node_modules
+        run: node scripts/smoke-site.cjs
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3

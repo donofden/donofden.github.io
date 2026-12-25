@@ -89,78 +89,67 @@
         });
     };
 
-    var burgerMenu = function() {
+    var sectionNames = ['home', 'about', 'projects', 'experience', 'education', 'quotes'];
+    function setMenu(open) {
+        $('body').toggleClass('offcanvas', open);
+        $('.js-colorlib-nav-toggle').toggleClass('active', open).attr('aria-expanded', String(open));
+    }
 
+    var burgerMenu = function() {
         $('.js-colorlib-nav-toggle').on('click', function(event) {
             event.preventDefault();
-            var $this = $(this);
-
-            if ($('body').hasClass('offcanvas')) {
-                $this.removeClass('active');
-                $('body').removeClass('offcanvas');
-            } else {
-                $this.addClass('active');
-                $('body').addClass('offcanvas');
+            setMenu(!$('body').hasClass('offcanvas'));
+        }).on('keydown', function(event) {
+            if (event.key === ' ') { event.preventDefault(); this.click(); }
+        });
+        $(document).on('keydown', function(event) {
+            if (event.key === 'Escape' && $('body').hasClass('offcanvas')) {
+                setMenu(false);
+                $('.js-colorlib-nav-toggle').focus();
             }
         });
     };
 
-    // Click outside of offcanvass
     var mobileMenuOutsideClick = function() {
         $(document).click(function(e) {
-            var container = $("#colorlib-aside, .js-colorlib-nav-toggle");
-            if (!container.is(e.target) && container.has(e.target).length === 0) {
-
-                if ($('body').hasClass('offcanvas')) {
-
-                    $('body').removeClass('offcanvas');
-                    $('.js-colorlib-nav-toggle').removeClass('active');
-
-                }
-            }
+            if (!$(e.target).closest('#colorlib-aside, .js-colorlib-nav-toggle').length) setMenu(false);
         });
-
         $(window).scroll(function() {
-            if ($('body').hasClass('offcanvas')) {
-                $('body').removeClass('offcanvas');
-                $('.js-colorlib-nav-toggle').removeClass('active');
-            }
+            if ($('body').hasClass('offcanvas')) setMenu(false);
         });
     };
 
     var clickMenu = function() {
-
-        $('#navbar a:not([class="external"])').click(function(event) {
-            var pathName = window.location.pathname.split('/');
-            var root = '';
-            var section = $(this).data('nav-section'),
-                navbar = $('#navbar');
-            if ((section == 'blog')||(section == 'travels')||(section == 'gallery')) {
-                return true;
-            }
-
-
-            if (((pathName[1] == 'blog') && (section != 'blog'))||((pathName[1] == 'travels') && (section != 'travels'))||((pathName[1] == 'gallery') && (section != 'gallery'))) {
-                var root = '';
-                for (var i = 0; i < pathName.length; i++) {
-                    root += "../";
-                }
-                window.location.href = root + 'index.html#' + section;
-            }
-
-            if ($('[data-section="' + section + '"]').length) {
-                $('html, body').animate({
-                    scrollTop: $('[data-section="' + section + '"]').offset().top - 55
-                }, 500);
-            }
-
-            if (navbar.is(':visible')) {
-                navbar.removeClass('in');
-                navbar.attr('aria-expanded', 'false');
-                $('.js-colorlib-nav-toggle').removeClass('active');
-            }
+        $('#navbar a[data-nav-section]').on('click', function(event) {
+            var section = this.dataset.navSection;
+            if (sectionNames.indexOf(section) === -1) return;
+            var target = document.querySelector('[data-section="' + section + '"]');
+            if (!target) return; // normal link navigates to the homepage section
             event.preventDefault();
-            return false;
+            setMenu(false);
+            $('html, body').animate({scrollTop: $(target).offset().top - 55}, 500);
+            history.replaceState(null, '', '/#' + section);
+        });
+    };
+
+    var educationAccordion = function() {
+        var buttons = document.querySelectorAll('#accordion [data-education-toggle]');
+        var validIds = ['collapseOne', 'collapseTwo', 'collapseThree', 'collapseFour'];
+        buttons.forEach(function(button) {
+            button.addEventListener('click', function(event) {
+                event.preventDefault();
+                var id = button.getAttribute('aria-controls');
+                if (validIds.indexOf(id) === -1) return;
+                var wasOpen = document.getElementById(id).classList.contains('in');
+                buttons.forEach(function(other) {
+                    var panelId = other.getAttribute('aria-controls');
+                    if (validIds.indexOf(panelId) === -1) return;
+                    var open = other === button && !wasOpen;
+                    document.getElementById(panelId).classList.toggle('in', open);
+                    other.classList.toggle('collapsed', !open);
+                    other.setAttribute('aria-expanded', String(open));
+                });
+            });
         });
     };
 
@@ -272,6 +261,7 @@
         burgerMenu();
 
         clickMenu();
+        educationAccordion();
         // navActive();
         navigationSection();
         // windowScroll();
@@ -284,29 +274,24 @@
     });
 }());
 
-// Menu issue Fix - Dont touch it pls. I know it was you who fixed it. But u cant do it again.
+// Handle only known in-page sections and never interpolate arbitrary URL fragments.
 $(document).ready(function() {
-    var pageHash = window.location.hash;
-    var pathName = window.location.pathname.split('/');
-    navbar = $('#navbar');
-    if (pathName[1] == 'blog') {
+    var path = window.location.pathname.split('/')[1];
+    var pages = ['blog', 'travels', 'gallery'];
+    var sections = ['home', 'about', 'projects', 'experience', 'education', 'quotes'];
+    if (pages.indexOf(path) !== -1) {
         $('#navbar ul li').removeClass('active');
-        $('a[data-nav-section="blog"]').parent().addClass('active');
-    } else if (pathName[1] == 'travels'){
-        $('#navbar ul li').removeClass('active');
-        $('a[data-nav-section="travels"]').parent().addClass('active');
-    } else if (pathName[1] == 'gallery'){
-        $('#navbar ul li').removeClass('active');
-        $('a[data-nav-section="gallery"]').parent().addClass('active');
-    } else if (pathName[1] != 'blog') {
-        $('html, body').animate({
-            scrollTop: $('[data-section="' + pageHash.replace('#', '') + '"]').offset().top - 55
-        }, 500);
+        $('#navbar a[data-nav-section="' + path + '"]').parent().addClass('active');
+    } else {
+        var section = window.location.hash.slice(1);
+        if (sections.indexOf(section) === -1) return;
+        var target = document.querySelector('[data-section="' + section + '"]');
+        if (target) $('html, body').animate({scrollTop: $(target).offset().top - 55}, 500);
     }
-    
 });
 
 $(document).ready(function() {
+    if (!document.getElementById('blogtable')) return;
     $('#blogtable').DataTable( {
         "oLanguage": {
             "sSearch": "Filter Blog:",
