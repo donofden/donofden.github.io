@@ -61,11 +61,11 @@ const server = http.createServer((req, res) => {
     await page.goto(base + '/', { waitUntil: 'load' });
     const aviationLink = page.locator('a[href="/aviation/"]');
     assert.equal(await aviationLink.count(), 1);
-    assert.equal(await aviationLink.innerText(), 'Aviation');
+    assert.equal(await aviationLink.textContent(), 'Aviation');
     assert.equal(await aviationLink.getAttribute('target'), '_blank');
     assert.equal(await aviationLink.getAttribute('rel'), 'noopener noreferrer');
     const [aviationTab] = await Promise.all([
-      page.waitForEvent('popup'),
+      page.context().waitForEvent('page'),
       aviationLink.click()
     ]);
     await aviationTab.waitForURL(base + '/aviation/');
