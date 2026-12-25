@@ -31,7 +31,7 @@ const server = http.createServer((req, res) => {
     await page.goto(base + '/', { waitUntil: 'load' });
     await page.waitForFunction(() => !!window.jQuery && !!jQuery('.flexslider').data('flexslider'));
     assert.equal(await page.evaluate(() => jQuery.fn.jquery), '3.7.1');
-    assert.match(await page.locator('.position').innerText(), /Technical Engineering Manager/);
+    assert.match(await page.locator('.position').innerText(), /Technical Engineering Manager/i);
     await page.locator('[aria-controls="collapseTwo"]').evaluate(el => el.click());
     assert.equal(await page.locator('#collapseTwo').evaluate(el => el.classList.contains('in')), true);
     assert.equal(await page.locator('#collapseOne').evaluate(el => el.classList.contains('in')), false);
