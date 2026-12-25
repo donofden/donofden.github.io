@@ -4,8 +4,8 @@
     <p class="dd-section-lead">From writing code to leading engineering teams.</p>
     <div class="dd-career-stats"><div><strong>2010</strong><span>Started in software engineering</span></div><div><strong>15+ years</strong><span>Experience in technology</span></div><div><strong>2026</strong><span>Technical Engineering Manager</span></div></div>
     <h3 class="dd-subheading">Recent experience</h3>
-    <ol class="dd-career-list">{% for role in site.data.career limit:3 %}{% include career-role.html role=role %}{% endfor %}</ol>
-    <details class="dd-history"><summary>Earlier experience <small>2010 – 2022 · 8 roles</small></summary><ol class="dd-career-list">{% for role in site.data.career offset:3 %}{% include career-role.html role=role %}{% endfor %}</ol></details>
+    <ol class="dd-career-list">{% for role in site.data.career limit:3 %}<li class="dd-career-item{% if role.current %} dd-current-role{% endif %}">{% include career-role.html role=role %}</li>{% endfor %}</ol>
+    <details class="dd-history"><summary>Earlier experience <small>2010 – 2022 · 8 roles</small></summary><ol class="dd-career-list">{% for role in site.data.career offset:3 %}<li class="dd-career-item{% if role.current %} dd-current-role{% endif %}">{% include career-role.html role=role %}</li>{% endfor %}</ol></details>
     <div id="recognition" class="dd-recognition"><h3 class="dd-subheading">Recognition &amp; achievements</h3><article class="dd-award"><span class="dd-profile-icon"><i class="fa fa-trophy" aria-hidden="true"></i></span><div><p>2024 Annual Award</p><h4>Delivering Exceptional Customer Experience</h4></div></article></div>
   </div>
 </section>
