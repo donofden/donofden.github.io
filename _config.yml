@@ -41,3 +41,17 @@ plugins:
   - jekyll-github-metadata
   - jemoji
   - jekyll-sitemap
+
+# Keep project tooling out of the generated public website.
+exclude:
+  - AGENTS.md
+  - SECURITY.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - Makefile
+  - RebuildPage.sh
+  - entrypoint.sh
+  - docker-compose.yml
+  - action-publish
+  - vendor

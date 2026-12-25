@@ -2,9 +2,9 @@ name: Broken Link Check
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   pull_request:
-    branches: [main]
+    branches: [master]
   schedule:
     # Run weekly on Monday at 08:00 UTC to catch externally broken links
     - cron: "0 8 * * 1"

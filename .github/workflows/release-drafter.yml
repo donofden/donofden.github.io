@@ -1,11 +1,11 @@
 name: Release Drafter
 
-# Automatically drafts release notes as PRs are merged into main.
-# Runs only on push to main so the config file is guaranteed to be present
+# Automatically drafts release notes as PRs are merged into master.
+# Runs only on push to master so the config file is guaranteed to be present
 # on the default branch. When ready to deploy, publish the draft release.
 on:
   push:
-    branches: [main]
+    branches: [master]
 
 jobs:
   update_release_draft:
