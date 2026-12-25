@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">{% include header.html %}
-<body>
+<body{% if page.home_page %} class="dd-home"{% endif %}>
+	<a class="dd-skip" href="#colorlib-main">Skip to content</a>
 	<div id="colorlib-page">
 		<div class="container-wrap">	<button type="button" class="js-colorlib-nav-toggle colorlib-nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="colorlib-aside"><i aria-hidden="true"></i></button>
 			<aside id="colorlib-aside" role="complementary" class="border">
 				<div class="text-center">
 					<div class="author-img" style="background-image: url(/images/donofden.jpg);"></div>
-					<h1 id="colorlib-logo"><a href="/">Aravind Kumar G</a></h1>
+					<div id="colorlib-logo"><a href="/">Aravind Kumar G</a></div>
 					<span class="">a.k.a. <strong>DonOfDen</strong></span>
 					<span class="position"><a href="/#experience">Technical Engineer Manager</a></span>
 				</div>{% include leftmenu.html %}
@@ -28,7 +29,7 @@
 					</ul>
 				</div>
 			</aside>
-			<div id="colorlib-main">{{ content }} {% include footer.html %}</div>
+			<main id="colorlib-main" tabindex="-1">{{ content }} {% include footer.html %}</main>
 			<!-- end:colorlib-main -->
 		</div>
 		<!-- end:container-wrap -->
