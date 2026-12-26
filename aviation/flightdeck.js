@@ -46,7 +46,7 @@ function showTopic(focusHeading) {
 function filterTopics() {
   const query = search.value.trim().toLowerCase();
   const matches = new Set(lessons.filter(lesson => lesson.textContent.toLowerCase().includes(query)).map(lesson => lesson.id));
-  for (const link of links) link.hidden = Boolean(query) && link.hash !== '#home' && !matches.has(link.hash.slice(1));
+  for (const link of links) link.hidden = Boolean(query) && link.hash !== '#home' && link.hash !== '#aircraft' && !matches.has(link.hash.slice(1));
   for (const group of topicList.querySelectorAll('.nav-group')) {
     group.hidden = ![...group.querySelectorAll('.nav-link')].some(link => !link.hidden);
   }
