@@ -1,21 +1,22 @@
 'use strict';
 (() => {
+  if (document.documentElement.dataset.flightdeckRedirect === 'true') return;
   const id = 'G-NJ1QRCSFC3'; // Same GA4 property as the main site.
   const key = 'flightdeck.analytics.v1';
   const maxAge = 180 * 24 * 60 * 60 * 1000;
   const panel = document.getElementById('analytics-choice');
   const preferences = document.getElementById('analytics-preferences');
-  const allowedTopics = new Set([...document.querySelectorAll('.view')].map(el => el.id));
+  const allowedTopics = new Set([...document.querySelectorAll('.nav-link[data-topic]')].map(el => el.dataset.topic));
   const allowedAngles = new Set(['perspective','top','side','underside','front','rear']);
   const allowedParts = new Set(['wing','propeller','spinner','cowling','windscreen','door','fuselage','strut','nosewheel','maingear','leading','trailing','tip','aileron','flap','fin','rudder','tailplane','elevator']);
   let active = false;
   let lastTopic = null;
   function currentTopic() {
-    const slug = location.hash.slice(1);
+    const slug = document.body.dataset.flightdeckTopic;
     return allowedTopics.has(slug) ? slug : 'home';
   }
   function locationFor(slug) {
-    return location.origin + '/aviation/' + (slug === 'home' ? '' : '#' + slug);
+    return location.origin + '/aviation/' + (slug === 'home' ? '' : slug + '/');
   }
   function remember(choice) {
     try { localStorage.setItem(key, JSON.stringify({choice, time:Date.now()})); return true; }
