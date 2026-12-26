@@ -1,0 +1,6 @@
+---
+layout: null
+permalink: /aviation/search.json
+sitemap: false
+---
+{% assign topics = site.pages | where: "layout", "flightdeck" | sort: "flightdeck_order" | where_exp: "entry", "entry.flightdeck_topic != 'home'" %}[{% for topic in topics %}{"id":{{ topic.flightdeck_topic | jsonify }},"text":{{ topic.content | strip_html | normalize_whitespace | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]

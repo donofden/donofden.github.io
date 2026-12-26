@@ -12,12 +12,12 @@ const desc=document.getElementById('aircraft-part-description');
 const buttons=[...document.querySelectorAll('[data-angle]')];
 let current=0;
 function node(tag, attrs){const el=document.createElementNS(ns,tag);for(const [key,val] of Object.entries(attrs))el.setAttribute(key,String(val));return el;}
-function select(id){name.textContent=data.parts[id][0];desc.textContent=data.parts[id][1];for(const el of markers.children)el.classList.toggle('selected',el.dataset.part===id);for(const el of legend.children)el.setAttribute('aria-pressed',String(el.dataset.part===id));}
+function select(id){window.flightDeckAnalytics?.interaction('flightdeck_aircraft_part',id);name.textContent=data.parts[id][0];desc.textContent=data.parts[id][1];for(const el of markers.children)el.classList.toggle('selected',el.dataset.part===id);for(const el of legend.children)el.setAttribute('aria-pressed',String(el.dataset.part===id));}
 function render(i){current=i;const v=data.views[i];graphic.setAttribute('viewBox',v.x+' '+v.y+' 512 512');graphic.setAttribute('aria-label','Ikarus C42 '+v.name+' view');angle.textContent=v.name+' view';buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));markers.replaceChildren();legend.replaceChildren();name.textContent='Select a component';desc.textContent='Tap a numbered marker or a part name to understand its purpose.';
 v.points.forEach(([id,x,y],j)=>{const n=j+1;const g=node('g',{class:'aircraft-marker',role:'button',tabindex:0,'aria-label':data.parts[id][0],transform:'translate('+(v.x+x)+' '+(v.y+y)+')'});g.dataset.part=id;const c=node('circle',{r:10});const t=node('text',{x:0,y:0});t.textContent=n;const title=node('title',{});title.textContent=data.parts[id][0];g.append(c,t,title);g.addEventListener('click',()=>select(id));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(id);}});markers.append(g);
 const b=document.createElement('button');b.type='button';b.dataset.part=id;b.setAttribute('aria-pressed','false');b.textContent=n+'. '+data.parts[id][0];b.addEventListener('click',()=>select(id));legend.append(b);});
 }
 function toggleLabels(){const on=labels.checked;markers.classList.toggle('labels-hidden',!on);legend.hidden=!on;if(!on){name.textContent='Labels are hidden';desc.textContent='Turn on labels to identify components.';}else render(current);}
-buttons.forEach((b,i)=>b.addEventListener('click',()=>{render(i);if(!labels.checked){name.textContent='Labels are hidden';desc.textContent='Turn on labels to identify components.';}}));
+buttons.forEach((b,i)=>b.addEventListener('click',()=>{render(i);window.flightDeckAnalytics?.interaction('flightdeck_aircraft_angle',data.views[i].name.toLowerCase());if(!labels.checked){name.textContent='Labels are hidden';desc.textContent='Turn on labels to identify components.';}}));
 labels.addEventListener('change',toggleLabels);render(0);
 })();

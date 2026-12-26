@@ -29,8 +29,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .nav-group { margin: 1.35rem 0; }
 .nav-group h2 { color: #bcd0e1; font-size: .72rem; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; margin: 0 .5rem .5rem; }
 .nav-link { display: block; color: #e4edf3; text-decoration: none; font-size: .92rem; line-height: 1.35; padding: .7rem .6rem; border-radius: .4rem; margin: .15rem 0; }
-.nav-link:hover, .nav-link[aria-current="location"] { background: #28455d; color: #fff; }
-.nav-link[aria-current="location"] { border-left: 3px solid var(--gold); padding-left: calc(.6rem - 3px); }
+.nav-link:hover, .nav-link[aria-current="page"] { background: #28455d; color: #fff; }
+.nav-link[aria-current="page"] { border-left: 3px solid var(--gold); padding-left: calc(.6rem - 3px); }
 .sidebar-footer { margin-top: auto; border-top: 1px solid #39546a; padding: 1rem .5rem 0; }
 .sidebar-footer a { color: #dce9f2; font-size: .85rem; }
 .menu-toggle { font: inherit; padding: .45rem .85rem; border: 1px solid #8499ab; border-radius: .5rem; background: transparent; color: white; cursor: pointer; }
@@ -126,3 +126,12 @@ th { background: #eaf1f7; }
 @media(max-width:760px){.topbar{gap:.5rem;height:auto;min-height:50px;padding-block:.55rem}.topbar a{font-size:.76rem}.aircraft-stage svg{max-width:100%}.aircraft-view-controls button{flex:1 1 auto}.aircraft-legend button{padding:.65rem}.aircraft-detail{min-height:110px}}
 
 .aircraft-stage .labels-hidden { display:none; }
+
+/* Optional analytics choice; no overlay or access gate. */
+.analytics-choice { display:flex; flex-wrap:wrap; align-items:center; gap:.8rem 1.2rem; border:1px solid var(--line); background:white; border-radius:.65rem; padding:1rem; margin-bottom:1.25rem; }
+.analytics-choice > div:first-child { flex:1 1 280px; min-width:0; }
+.analytics-choice p { font-size:.88rem; margin:.3rem 0 0; color:var(--muted); }
+.analytics-actions { display:flex; flex-wrap:wrap; gap:.5rem; }
+.analytics-actions button { font:inherit; font-size:.85rem; border:1px solid var(--blue); background:white; color:var(--blue); border-radius:.4rem; padding:.5rem .7rem; cursor:pointer; }
+.analytics-actions button:hover { background:#eaf1f7; }
+.analytics-preferences { font:inherit; border:0; padding:0; background:transparent; color:var(--blue); text-decoration:underline; cursor:pointer; }
