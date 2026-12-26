@@ -98,3 +98,31 @@ th { background: #eaf1f7; }
 
 /* Keep the native search result announcement in its own row. */
 #search-status { display: block; }
+
+/* Aircraft anatomy explorer: static artwork and independent SVG annotations. */
+.aircraft-top-link { color: var(--blue)!important; text-align: center; }
+.aircraft-nav { font-weight: 700; }
+.aircraft-card { border-left: 3px solid #c6923a; }
+.aircraft-lesson { max-width: 1000px; }
+.aircraft-explorer { border: 1px solid var(--line); border-radius: .85rem; overflow: hidden; background: #fff; }
+.aircraft-view-controls { display: flex; flex-wrap: wrap; gap: .45rem; padding: .8rem; border-bottom: 1px solid var(--line); }
+.aircraft-view-controls button,.aircraft-legend button { font: inherit; font-size: .88rem; padding: .55rem .8rem; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: .4rem; cursor: pointer; }
+.aircraft-view-controls button[aria-pressed="true"],.aircraft-legend button[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.aircraft-toolbar { display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center; justify-content:space-between; padding:.6rem 1rem; }
+.aircraft-toolbar p { margin:0; font-weight:700; }
+.aircraft-toolbar label { font-size:.85rem; }
+.aircraft-stage { background: #03112b; display:grid; place-items:center; }
+.aircraft-stage svg { display:block; width:100%; max-width:640px; height:auto; overflow:hidden; }
+.aircraft-marker { cursor:pointer; outline:none; }
+.aircraft-marker circle { fill:#10243a; stroke:#ebbe71; stroke-width:1.6; }
+.aircraft-marker text { fill:white; font: bold 11px system-ui,sans-serif; text-anchor:middle; dominant-baseline:central; pointer-events:none; }
+.aircraft-marker:focus-visible circle,.aircraft-marker.selected circle { fill:#ebbe71; stroke:white; stroke-width:2; }
+.aircraft-marker:focus-visible text,.aircraft-marker.selected text { fill:#10243a; }
+.aircraft-legend { display:flex; flex-wrap:wrap; gap:.5rem; padding:1rem; }
+.aircraft-detail { background:#eef4f8; padding:1rem; border-top:1px solid var(--line); min-height:100px; }
+.aircraft-detail h2 { font-size:1.12rem; margin:0 0 .4rem; }
+.aircraft-detail p { margin:0; }
+.aircraft-caption { color:var(--muted); font-size:.88rem; }
+@media(max-width:760px){.topbar{gap:.5rem;height:auto;min-height:50px;padding-block:.55rem}.topbar a{font-size:.76rem}.aircraft-stage svg{max-width:100%}.aircraft-view-controls button{flex:1 1 auto}.aircraft-legend button{padding:.65rem}.aircraft-detail{min-height:110px}}
+
+.aircraft-stage .labels-hidden { display:none; }

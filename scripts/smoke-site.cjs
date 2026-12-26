@@ -189,6 +189,23 @@ const server = http.createServer((req, res) => {
     await page.locator('#home').waitFor({ state: 'visible' });
     assert.equal(await page.locator('#topic-navigation').isVisible(), false);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth), true);
+    await page.locator('.aircraft-top-link').click();
+    await page.locator('#aircraft').waitFor({state:'visible'});
+    assert.equal(await page.locator('[data-angle]').count(), 6);
+    for (const button of await page.locator('[data-angle]').all()) {
+      await button.click();
+      assert.equal(await button.getAttribute('aria-pressed'), 'true');
+      assert.ok(await page.locator('#aircraft-legend button').count() > 0);
+      await page.locator('#aircraft-legend button').first().click();
+      assert.equal(await page.locator('.aircraft-marker.selected').count(), 1);
+    }
+    await page.locator('#aircraft-labels').uncheck();
+    assert.equal(await page.locator('#aircraft-legend').isVisible(), false);
+    assert.equal(await page.locator('#aircraft-markers').isVisible(), false);
+    await page.locator('#aircraft-labels').check();
+    assert.equal(await page.locator('#aircraft-legend').isVisible(), true);
+    assert.ok((await page.request.get(base + '/aviation/assets/c42-six-views.png')).ok());
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth), true);
     assert.deepEqual(errors, [], 'Unexpected uncaught page errors');
     console.log('Passed: homepage, updated role, static hero, navigation, mobile menu, career disclosures, hash handling, Insights search/topics, article metadata, public projects, gallery plugin, FlightDeck navigation, search, animations, recall, deep links and mobile layout.');
   } finally { await browser.close(); server.close(); }
