@@ -44,4 +44,5 @@ jobs:
             './_posts/**/*.md'
             './*.html'
             './aviation/*.html'
+            './aviation/*/*.html'
           fail: true
