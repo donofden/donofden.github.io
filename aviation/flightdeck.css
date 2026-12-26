@@ -126,3 +126,12 @@ th { background: #eaf1f7; }
 @media(max-width:760px){.topbar{gap:.5rem;height:auto;min-height:50px;padding-block:.55rem}.topbar a{font-size:.76rem}.aircraft-stage svg{max-width:100%}.aircraft-view-controls button{flex:1 1 auto}.aircraft-legend button{padding:.65rem}.aircraft-detail{min-height:110px}}
 
 .aircraft-stage .labels-hidden { display:none; }
+
+/* Optional analytics choice; no overlay or access gate. */
+.analytics-choice { display:flex; flex-wrap:wrap; align-items:center; gap:.8rem 1.2rem; border:1px solid var(--line); background:white; border-radius:.65rem; padding:1rem; margin-bottom:1.25rem; }
+.analytics-choice > div:first-child { flex:1 1 280px; min-width:0; }
+.analytics-choice p { font-size:.88rem; margin:.3rem 0 0; color:var(--muted); }
+.analytics-actions { display:flex; flex-wrap:wrap; gap:.5rem; }
+.analytics-actions button { font:inherit; font-size:.85rem; border:1px solid var(--blue); background:white; color:var(--blue); border-radius:.4rem; padding:.5rem .7rem; cursor:pointer; }
+.analytics-actions button:hover { background:#eaf1f7; }
+.analytics-preferences { font:inherit; border:0; padding:0; background:transparent; color:var(--blue); text-decoration:underline; cursor:pointer; }

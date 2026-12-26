@@ -35,6 +35,7 @@ function showTopic(focusHeading) {
   }
   const current = views.find(view => view.id === id);
   document.title = id === 'home' ? 'FlightDeck by DonOfDen | Aviation learning notes' : current.querySelector('h1').textContent + ' | FlightDeck by DonOfDen';
+  window.flightDeckAnalytics?.topic(id);
   if (focusHeading) {
     current.querySelector('h1').setAttribute('tabindex', '-1');
     current.querySelector('h1').focus({ preventScroll: true });
@@ -60,6 +61,8 @@ for (const detail of document.querySelectorAll('.animation')) {
       container.replaceChildren();
       return;
     }
+    const lesson = detail.closest('.lesson');
+    if (lesson && !lesson.hidden) window.flightDeckAnalytics?.interaction('flightdeck_animation_open', lesson.id);
     const image = document.createElement('img');
     image.src = container.dataset.animation;
     image.alt = container.dataset.description;

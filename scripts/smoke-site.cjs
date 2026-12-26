@@ -206,6 +206,25 @@ const server = http.createServer((req, res) => {
     assert.equal(await page.locator('#aircraft-legend').isVisible(), true);
     assert.ok((await page.request.get(base + '/aviation/assets/c42-six-views.png')).ok());
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth), true);
+    // External traffic is blocked by the existing route handler. Verify consent and queued event payloads, not delivery to Google.
+    assert.equal(await page.locator('#flightdeck-google-tag').count(), 0);
+    await page.locator('#analytics-decline').click();
+    await page.reload();
+    assert.equal(await page.locator('#flightdeck-google-tag').count(), 0);
+    assert.equal(await page.locator('#analytics-choice').isVisible(), false);
+    await page.locator('#analytics-preferences').click();
+    await page.locator('#analytics-accept').click();
+    assert.equal(await page.locator('#flightdeck-google-tag').count(), 1);
+    assert.match(await page.locator('#flightdeck-google-tag').getAttribute('src'), /G-NJ1QRCSFC3$/);
+    await page.locator('[data-angle]').nth(1).click();
+    await page.locator('#aircraft-legend button').first().click();
+    await page.locator('.topbar a[href="#home"]').click();
+    assert.ok(await page.evaluate(() => window.dataLayer.some(e => e[0]==='event' && e[1]==='flightdeck_topic_view' && e[2].topic_id==='home')));
+    assert.ok(await page.evaluate(() => window.dataLayer.some(e => e[0]==='event' && e[1]==='flightdeck_aircraft_angle' && e[2].aircraft_angle==='top')));
+    assert.ok(await page.evaluate(() => window.dataLayer.some(e => e[0]==='event' && e[1]==='flightdeck_aircraft_part')));
+    await page.locator('#analytics-preferences').click();
+    await Promise.all([page.waitForNavigation({waitUntil:'load'}),page.locator('#analytics-decline').click()]);
+    assert.equal(await page.locator('#flightdeck-google-tag').count(), 0);
     assert.deepEqual(errors, [], 'Unexpected uncaught page errors');
     console.log('Passed: homepage, updated role, static hero, navigation, mobile menu, career disclosures, hash handling, Insights search/topics, article metadata, public projects, gallery plugin, FlightDeck navigation, search, animations, recall, deep links and mobile layout.');
   } finally { await browser.close(); server.close(); }
