@@ -15,5 +15,8 @@ Use the Ruby version in `.ruby-version` and the locked bundle. Run `bundle insta
 ## FlightDeck
 FlightDeck by DonOfDen is a standalone, responsive, static educational section under `/aviation/`. Publish only owner-approved original learning notes, illustrations, animations and practical examples. Never publish training logs, expenses, personal instructor questions or feedback, or proprietary textbook content; do not map or advertise a specific syllabus. Do not claim to provide official instruction or certification. Keep private learning repository separate; use a content allowlist, not recursive copying. Review all content and image provenance before publication. Before any FlightDeck change, read `.agents/flightdeck-publication.md` for the canonical individual-page publishing contract and use the relevant role skills. Preserve semantic, crawlable topic URLs, shared generated navigation/search/sitemap, legacy link compatibility, favicon and consent-based analytics. Confirm exact production deployment plus live validation before calling a change published.
 
+## Search discovery
+Preserve the existing sitemap and post-success IndexNow notification workflow; follow `.agents/indexnow.md` for changes, verification, and monitoring. Never send preview/private URLs or notifications before deployment.
+
 ## Security
 Prefer local, maintained libraries; check advisories and licenses; pin CI actions; minimise tokens and workflow permissions. Escape untrusted metadata, avoid DOM HTML injection and mixed content; use safe external links. Never disclose secrets or retrieve private records for publishing. Record findings in PRs without sensitive details.
