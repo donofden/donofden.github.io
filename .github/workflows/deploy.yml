@@ -20,6 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    outputs:
+      indexnow_manifest: ${{ steps.indexnow-manifest.outputs.manifest }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -39,6 +41,13 @@ jobs:
           test ! -e _site/AGENTS.md
           test ! -d _site/.agents
           test ! -d _site/.github
+      - name: Validate IndexNow manifest
+        id: indexnow-manifest
+        run: |
+          python3 scripts/indexnow.py self-test
+          manifest=$(python3 scripts/indexnow.py manifest _site)
+          printf 'manifest=%s\n' "$manifest" >> "$GITHUB_OUTPUT"
+          cmp indexnow-key.txt _site/indexnow-key.txt
       - name: Install browser smoke test tooling
         run: |
           npm install --prefix "$RUNNER_TEMP/site-smoke" --no-save --package-lock=false --ignore-scripts playwright@1.62.1
@@ -68,3 +77,44 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  indexnow:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master' && needs.deploy.result == 'success'
+    name: Notify IndexNow
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Load previous notification baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/indexnow-previous"
+          run_id=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/artifacts?name=indexnow-baseline&per_page=100" --jq '[.[].artifacts[] | select(.expired == false and .workflow_run.head_branch == "master" and .workflow_run.head_repository_id == .workflow_run.repository_id)] | sort_by(.created_at) | last | .workflow_run.id // empty')
+          if [ -n "$run_id" ]; then
+            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name indexnow-baseline --dir "$RUNNER_TEMP/indexnow-previous"
+            test -s "$RUNNER_TEMP/indexnow-previous/manifest.json"
+          else
+            echo "No retained baseline; this deployment establishes one without submitting historical URLs."
+          fi
+      - name: Notify changed public URLs
+        env:
+          CURRENT_MANIFEST: ${{ needs.build.outputs.indexnow_manifest }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/indexnow-current"
+          printf '%s\n' "$CURRENT_MANIFEST" > "$RUNNER_TEMP/indexnow-current/manifest.json"
+          python3 scripts/indexnow.py notify --current "$RUNNER_TEMP/indexnow-current/manifest.json" --previous "$RUNNER_TEMP/indexnow-previous/manifest.json" --key-file indexnow-key.txt
+      - name: Retain acknowledged notification baseline
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: indexnow-baseline
+          path: ${{ runner.temp }}/indexnow-current/manifest.json
+          retention-days: 90
+          if-no-files-found: error
+          overwrite: true
