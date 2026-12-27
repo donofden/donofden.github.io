@@ -96,7 +96,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p "$RUNNER_TEMP/indexnow-previous"
-          run_id=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/artifacts?name=indexnow-baseline&per_page=100" --jq '[.[].artifacts[] | select(.expired == false and .workflow_run.head_branch == "master" and .workflow_run.head_repository_id == .workflow_run.repository_id)] | sort_by(.created_at) | last | .workflow_run.id // empty')
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/artifacts?name=indexnow-baseline&per_page=100" > "$RUNNER_TEMP/indexnow-artifacts.json"
+          run_id=$(jq -r '[.[].artifacts[] | select(.expired == false and .workflow_run.head_branch == "master" and .workflow_run.head_repository_id == .workflow_run.repository_id)] | sort_by(.created_at) | last | .workflow_run.id // empty' "$RUNNER_TEMP/indexnow-artifacts.json")
           if [ -n "$run_id" ]; then
             gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name indexnow-baseline --dir "$RUNNER_TEMP/indexnow-previous"
             test -s "$RUNNER_TEMP/indexnow-previous/manifest.json"
